@@ -1,126 +1,341 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173f35">
-<title>Kindness Circle | Small Acts. Meaningful Change.</title>
-<meta name="description" content="Kindness Circle brings caring hearts together to support meal sponsorship at Sneha Bhavan, Kalanjoor through voluntary contributions and transparent updates.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kindness Circle | Together for a Kinder World</title>
 <style>
-:root{--forest:#173f35;--forest2:#24594b;--gold:#c4a56b;--cream:#f7f6f0;--paper:#fff;--ink:#1e2b26;--muted:#6f7b74;--line:#e6e9e2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button,input{font:inherit}
-.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{background:var(--forest);color:#e8e8dd;font-size:12px;letter-spacing:.06em}.topbar .wrap{display:flex;justify-content:space-between;padding:10px 0;gap:12px}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brandmark{height:43px;width:43px;border:1px solid var(--gold);border-radius:14px;color:var(--forest);display:grid;place-items:center;font-size:24px}.brand b{display:block;font-family:Georgia,serif;font-size:20px;color:var(--forest)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;font-size:13px;color:#526158;font-weight:600}nav a:hover{color:var(--forest)}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--forest);color:#fff;text-decoration:none;padding:13px 21px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}.btn:hover{background:var(--forest2);transform:translateY(-1px)}.btn.gold{background:var(--gold);color:#1d2a24}.btn.light{background:#fff;color:var(--forest);border:1px solid #dfe6df}.menu{display:none}
-.hero{padding:66px 0 55px;background:radial-gradient(ellipse at 82% 20%,#e9e1cc 0,transparent 34%),linear-gradient(120deg,#f7f6f0 0%,#f0f1e9 100%);overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#987b48;font-weight:800}.hero h1{font:clamp(42px,6vw,70px)/1.04 Georgia,serif;letter-spacing:-.04em;color:var(--forest);margin:18px 0}.hero h1 em{color:#a88b56;font-weight:400}.hero p{font-size:16px;line-height:1.8;color:#5e6c63;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-art{min-height:390px;border-radius:28px;background:linear-gradient(145deg,#1c493d,#102f28);position:relative;overflow:hidden;padding:30px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 24px 60px #173f3520}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #c4a56b65;border-radius:50%;width:310px;height:310px;top:-80px;right:-60px}.hero-art:after{width:220px;height:220px;top:-34px;right:-15px}.art-leaf{position:absolute;top:48px;left:48px;font:130px Georgia,serif;color:#c4a56b;opacity:.9;transform:rotate(-18deg)}.art-copy{position:relative;z-index:1}.art-copy span{font-size:10px;letter-spacing:.2em;color:#d6c28f}.art-copy h2{font:34px/1.1 Georgia,serif;margin:12px 0}.art-copy p{color:#d7e1d9;font-size:13px;margin:0}
-.welcome{margin-top:-1px;background:#fff;border-bottom:1px solid var(--line);padding:25px 0}.welcome-inner{display:flex;gap:20px;align-items:center;justify-content:center;text-align:center}.welcome-icon{font-size:25px;color:var(--gold)}.welcome-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9b8051;font-weight:800}.welcome-message{font:clamp(17px,2vw,21px)/1.45 Georgia,serif;color:var(--forest);margin-top:5px}
-section{padding:76px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 38px}.section-head .eyebrow{margin-bottom:12px}.section-head h2{font:clamp(32px,4vw,46px)/1.1 Georgia,serif;color:var(--forest);margin:0 0 13px}.section-head p{color:var(--muted);line-height:1.8;margin:0}
-.impact{background:#fff}.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.impact-card{padding:25px;border:1px solid var(--line);border-radius:18px;background:#fff}.impact-card .num{font:38px Georgia,serif;color:var(--gold)}.impact-card h3{font:21px Georgia,serif;color:var(--forest);margin:10px 0}.impact-card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
-.progress-card{background:var(--forest);color:#fff;border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}.progress-card h2{font:30px Georgia,serif;margin:0 0 7px}.progress-card p{color:#d2ded6;margin:0;font-size:13px}.amount{font:34px Georgia,serif;color:#ead6a7;text-align:right}.amount small{display:block;color:#d2ded6;font:11px system-ui;letter-spacing:.1em;text-transform:uppercase}.bar{height:10px;background:#ffffff28;border-radius:20px;margin:22px 0 9px;overflow:hidden}.bar span{height:100%;display:block;width:0;background:linear-gradient(90deg,#c4a56b,#f0dcae);border-radius:20px;transition:width .7s}.progress-meta{display:flex;justify-content:space-between;font-size:11px;color:#d2ded6}
-.donate{background:#f0f1e9}.donate-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}.donate-copy h2{font:42px/1.1 Georgia,serif;color:var(--forest);margin:10px 0 16px}.donate-copy p{color:var(--muted);line-height:1.8}.promise{display:flex;gap:12px;margin:20px 0;color:#506258;font-size:13px}.promise b{color:var(--forest)}.donate-form{background:#fff;padding:28px;border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 40px #173f350b}.donate-form h3{font:25px Georgia,serif;color:var(--forest);margin:0 0 5px}.donate-form>p{font-size:12px;color:var(--muted);margin:0 0 18px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;font-weight:800;color:#59675f;letter-spacing:.05em}.field input{padding:12px 13px;border:1px solid #dfe5df;border-radius:9px;outline:none;width:100%}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c4a56b22}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fine{font-size:11px!important;line-height:1.6;color:#7a867e!important;margin-top:12px!important}.status{padding:11px 13px;border-radius:9px;font-size:12px;margin-top:12px;display:none}.status.show{display:block}.status.ok{background:#e8f4eb;color:#285b3f}.status.err{background:#fff0ee;color:#973f37}
-.meals{background:#fff}.meal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.meal{border:1px solid var(--line);border-radius:16px;padding:22px}.meal h3{font:22px Georgia,serif;color:var(--forest);margin:0 0 10px}.meal p{font-size:13px;color:var(--muted);line-height:1.7}.meal .meta{font-size:11px;color:#718078;margin:5px 0}.meal a{color:var(--forest);font-weight:700;font-size:12px}
-.transparency{background:#f5f3eb}.trans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.trans{background:#fff;border-radius:15px;padding:20px;border:1px solid var(--line)}.trans b{display:block;color:var(--forest);margin-bottom:7px}.trans p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
-.cta{background:var(--forest);color:#fff;text-align:center;padding:64px 0}.cta h2{font:clamp(32px,4vw,45px) Georgia,serif;margin:0 0 12px}.cta p{color:#d6e0d9;max-width:590px;margin:0 auto 23px;line-height:1.7}
-footer{background:#102f28;color:#d8e2db;padding:35px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{font:21px Georgia,serif;color:#fff}.foot small{display:block;color:#aebeb4;margin-top:5px}.foot a{color:#e6d4a9;font-size:12px;text-decoration:none}
-@media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block;background:transparent;color:var(--forest);font-size:22px;padding:5px}.hero-grid,.donate-grid{grid-template-columns:1fr}.hero{padding:45px 0}.hero-art{min-height:300px}.impact-grid,.trans-grid{grid-template-columns:1fr}.progress-card{grid-template-columns:1fr}.amount{text-align:left}.meal-grid{grid-template-columns:1fr}.foot{display:block}.foot>div+div{margin-top:16px}}
-@media(max-width:480px){.wrap{width:min(100% - 28px,1160px)}.topbar .wrap{font-size:10px}.nav{height:66px}.brand b{font-size:18px}.hero h1{font-size:43px}.hero-art{min-height:270px}.welcome-inner{gap:10px}.donate-form{padding:20px}.row2{grid-template-columns:1fr}.progress-card{padding:23px}section{padding:56px 0}}
+:root{--green:#073b2b;--green2:#0b5a3f;--gold:#eab52c;--cream:#fbf8ef;--ink:#17271f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+a{color:inherit}.topbar{position:sticky;top:0;z-index:20;background:#062d22;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:13px max(5%,calc((100% - 1180px)/2));gap:16px;box-shadow:0 4px 18px #001b1230}
+.logo{font: bold 25px Georgia,serif;white-space:nowrap}.logo span{color:var(--gold)}.nav{display:flex;gap:22px;align-items:center}.nav a{text-decoration:none;font-size:14px;color:#f6f5ec}.admin{background:var(--gold);color:#16251d;padding:11px 17px;border-radius:24px;font-weight:bold;text-decoration:none;white-space:nowrap}
+.hero{max-width:1200px;margin:28px auto 0;padding:0 18px}.poster-stage{position:relative;min-height:430px;border-radius:24px;overflow:hidden;background:#073b2b;color:white;box-shadow:0 18px 40px #082d1c25}
+.poster{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(28px,6vw,75px);opacity:0;transition:opacity 1s ease;pointer-events:none;background:radial-gradient(circle at 78% 22%,#d7b24b66,transparent 24%),linear-gradient(115deg,#042a20 0%,#0c563b 55%,#123d2b 100%)}
+.poster.active{opacity:1;pointer-events:auto}.poster:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #edc85a66;border-radius:50%;right:7%;top:8%;box-shadow:0 0 0 25px #edc85a10,0 0 0 55px #edc85a0a}
+.poster .copy{position:relative;z-index:2;max-width:650px}.eyebrow{color:#f5d46d;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}.poster h1{font: bold clamp(42px,6vw,72px)/1.03 Georgia,serif;margin:18px 0}.poster h1 em{color:#f1c84e;font-style:normal}.poster p{font-size:18px;line-height:1.6;color:#e7efe9;max-width:520px}.poster .cta{display:inline-block;margin-top:15px;background:var(--gold);color:#10261b;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold}
+.poster .art{position:absolute;right:9%;bottom:9%;font-size:clamp(90px,16vw,180px);opacity:.85;filter:drop-shadow(0 15px 15px #001b15)}.poster:nth-child(2){background:radial-gradient(circle at 75% 25%,#e6bc4d66,transparent 25%),linear-gradient(120deg,#143a2c,#286447)}.poster:nth-child(3){background:radial-gradient(circle at 75% 25%,#e9d38c66,transparent 25%),linear-gradient(120deg,#1a3229,#805a2c)}.poster:nth-child(4){background:radial-gradient(circle at 75% 25%,#e4be5d55,transparent 25%),linear-gradient(120deg,#062d22,#285b48)}
+.poster-dots{position:absolute;z-index:4;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}.poster-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#ffffff70}.poster-dots button.active{background:var(--gold);width:25px;border-radius:9px}
+.musicbar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid #e7e3d6;border-radius:15px;padding:13px 17px;margin:16px 0 0;box-shadow:0 6px 18px #143d2110}.musicbar strong{color:var(--green)}.musicbar small{display:block;color:#69776f;margin-top:3px}.musicbar button{border:0;border-radius:22px;background:var(--green);color:#fff;padding:10px 17px;font-weight:bold}
+section.content{max-width:1120px;margin:55px auto;padding:0 20px}.section-title{text-align:center;font: bold 35px Georgia,serif;color:var(--green)}.lead{text-align:center;max-width:720px;margin:0 auto 28px;color:#647169;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;padding:24px;border:1px solid #e8e8df;border-radius:17px;box-shadow:0 8px 24px #183a2310}.card .ico{font-size:32px}.card h3{font: bold 21px Georgia,serif;color:var(--green);margin:13px 0 8px}.card p{color:#66736b;line-height:1.6;margin:0}
+.progress-card{background:#fff;border-radius:20px;padding:28px;border:1px solid #e4e8df;max-width:780px;margin:0 auto}.progress-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:bold;color:var(--green)}.bar{height:15px;background:#e7eee8;border-radius:20px;overflow:hidden;margin:17px 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d8551,#d9ad28);border-radius:20px;transition:width .7s}.smallnote{text-align:center;color:#748078;font-size:13px}
+.donate{max-width:780px;margin:auto;background:#fff;border-radius:20px;padding:28px;border:1px solid #e6e8df}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:block;width:100%;padding:13px;border:1px solid #dce3dc;border-radius:10px;margin-top:6px}.donate label{font-size:13px;font-weight:bold;color:#375344}.donate button{background:var(--gold);color:#17271f;border:0;border-radius:25px;padding:14px 22px;font-weight:bold;margin-top:15px}.hint{font-size:12px;color:#778179;line-height:1.5}.status{margin-top:12px;font-size:14px;color:var(--green);font-weight:bold}
+.meals{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.meal{background:white;padding:20px;border-radius:15px;border:1px solid #e5e8df}.meal h3{color:var(--green);margin:0 0 8px}.badge{display:inline-block;background:#edf4ed;color:#1b6a43;padding:5px 9px;border-radius:20px;font-size:12px}
+footer{background:#062d22;color:#e8eee9;padding:35px 20px;text-align:center;margin-top:65px}footer strong{font: bold 25px Georgia,serif;color:#f3ce60}footer a{color:#f3ce60}
+@media(max-width:760px){.nav{display:none}.poster-stage{min-height:460px}.poster .art{right:5%;bottom:7%;font-size:100px;opacity:.35}.cards{grid-template-columns:1fr}.meals{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.poster h1{font-size:44px}.musicbar{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>SMALL ACTS. MEANINGFUL CHANGE.</span><span>Supporting Sneha Bhavan · Kalanjoor</span></div></div>
-<header id="header"><div class="wrap nav">
-<a class="brand" href="#"><span class="brandmark">♡</span><span><b>Kindness Circle</b><small>A community that cares</small></span></a>
-<button class="menu" aria-label="Open menu" onclick="document.getElementById('header').classList.toggle('open')">☰</button>
-<nav><a href="#our-purpose">Our purpose</a><a href="#progress">Progress</a><a href="#updates">Meal updates</a><a href="#transparency">Transparency</a><a class="btn" href="#contribute">Contribute</a></nav>
-</div></header>
-<main>
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow">A little kindness. A lasting impact.</div><h1>When hearts come together, <em>hope grows.</em></h1><p>Kindness Circle brings people together through voluntary contributions to support meal sponsorship at Sneha Bhavan, Kalanjoor. Every act of care matters, and every rupee is accounted for with transparency.</p><div class="hero-actions"><a class="btn" href="#contribute">Be part of the kindness</a><a class="btn light" href="#our-purpose">Discover our purpose</a></div></div>
-<div class="hero-art"><div class="art-leaf">♡</div><div class="art-copy"><span>ONE COMMUNITY · MANY CARING HEARTS</span><h2>Goodness grows<br>when we share it.</h2><p>Thank you for being part of a circle that cares.</p></div></div>
+<header class="topbar">
+  <div class="logo">♡ <span>Kindness</span> Circle</div>
+  <nav class="nav"><a href="#home">Home</a><a href="#mission">Our Mission</a><a href="#impact">Our Impact</a><a href="#meals">Meal Updates</a><a href="#contact">Contact</a></nav>
+  <a class="admin" href="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec?page=admin" target="_blank" rel="noopener">♛ Admin</a>
+</header>
+<main id="home">
+<div class="hero">
+  <div class="poster-stage" id="posterStage">
+    <article class="poster active"><div class="copy"><div class="eyebrow">Together for a kinder world</div><h1>Kindness begins with <em>you.</em></h1><p>Every voluntary contribution creates an opportunity to care, share a meal and bring people together through compassion.</p><a class="cta" href="#contribute">Join Our Kindness Circle →</a></div><div class="art">♡</div></article>
+    <article class="poster"><div class="copy"><div class="eyebrow">A little kindness goes a long way</div><h1>Share love.<br><em>Spread happiness.</em></h1><p>When many caring hearts come together, even a small voluntary gift can help make a meaningful difference.</p><a class="cta" href="#contribute">Be Part of the Change →</a></div><div class="art">🤝</div></article>
+    <article class="poster"><div class="copy"><div class="eyebrow">Meals made possible by kindness</div><h1>One meal.<br><em>Many caring hearts.</em></h1><p>Our goal is to support a meal at Sneha Bhavan, Kalanjoor, with transparent records at every step.</p><a class="cta" href="#impact">See Our Progress →</a></div><div class="art">🍲</div></article>
+    <article class="poster"><div class="copy"><div class="eyebrow">Your kindness matters</div><h1>Give what you can.<br><em>With love.</em></h1><p>There is no fixed contribution amount. Every contribution is voluntary, and every verified rupee is accounted for.</p><a class="cta" href="#contribute">Contribute Voluntarily →</a></div><div class="art">🌱</div></article>
+    <div class="poster-dots" id="posterDots"><button class="active" aria-label="Poster 1"></button><button aria-label="Poster 2"></button><button aria-label="Poster 3"></button><button aria-label="Poster 4"></button></div>
+  </div>
+  <div class="welcome-line" id="welcomeMessage" style="margin:12px 4px 0;text-align:center;color:#0b5a3f;font-weight:700;line-height:1.5">Thank you for being part of this circle of kindness.</div>
+  <div class="musicbar"><div><strong>♫ Kindness Circle Instrumental</strong><small id="musicLabel">Original gentle instrumental themes — change automatically</small></div><button id="musicButton" onclick="toggleMusic()">▶ Play Music</button></div>
+</div>
+<section class="content" id="mission"><h2 class="section-title">A Circle Built on Kindness</h2><p class="lead">Kindness Circle brings people together to support Sneha Bhavan, Kalanjoor. Contributions are voluntary, and we share clear updates about the meal process and verified funds.</p>
+<div class="cards"><div class="card"><div class="ico">♡</div><h3>Give Freely</h3><p>Choose any amount you are comfortable contributing. There is no compulsory or fixed contribution.</p></div><div class="card"><div class="ico">🤝</div><h3>Act Together</h3><p>When verified voluntary contributions reach ₹6,000, a meal can be planned with the institution.</p></div><div class="card"><div class="ico">▤</div><h3>Stay Informed</h3><p>We record verification, meal planning, handover receipts and genuine meal updates transparently.</p></div></div></section>
+<section class="content" id="impact"><h2 class="section-title">Our Contribution Progress</h2><p class="lead">Only contributions verified by the administrator are included in this public progress figure.</p>
+<div class="progress-card"><div class="progress-head"><span>Verified contributions</span><span id="progressAmount">₹0 / ₹6,000</span></div><div class="bar"><span id="progressFill"></span></div><p class="smallnote" id="progressNote">Loading verified contribution progress…</p></div></section>
+<section class="content" id="contribute"><h2 class="section-title">Be Part of the Kindness</h2><p class="lead">Submit your contribution details after making a UPI payment. Your submission remains pending until the administrator verifies the payment reference.</p>
+<div class="donate"><form id="contributionForm" target="submitFrame" method="post" action="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec">
+<div class="formgrid"><label>Your name<input class="field" name="name" required maxlength="100" placeholder="Enter your name"></label><label>Contact number (optional)<input class="field" name="phone" maxlength="30" placeholder="+91…"></label><label>Contribution amount (₹)<input class="field" name="amount" type="number" min="1" step="1" required placeholder="Any amount"></label><label>UPI UTR / reference number<input class="field" name="utr" required maxlength="60" placeholder="Enter payment reference"></label></div>
+<label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:normal"><input type="checkbox" name="consent" value="yes"> I agree to receive Kindness Circle updates using the contact number provided.</label>
+<p class="hint" id="upiHint">UPI payment details will appear here once the official UPI ID is configured. Please do not submit a payment reference until you have made a payment.</p>
+<button type="button" id="upiButton" onclick="startUPI()">Pay through UPI</button>
+<button type="submit" id="submitButton">Submit payment reference</button>
+<div class="status" id="formStatus" role="status"></div><p class="hint">A submitted UTR is not proof of payment. Only payments confirmed by the administrator are counted in the public total.</p>
+</form><iframe name="submitFrame" id="submitFrame" style="display:none"></iframe>
 </div></section>
-<div class="welcome"><div class="wrap welcome-inner"><div class="welcome-icon">✧</div><div><div class="welcome-label">A message for you</div><div class="welcome-message" id="welcomeMessage">Welcome to Kindness Circle. Thank you for being here.</div></div></div></div>
-<section id="our-purpose" class="impact"><div class="wrap"><div class="section-head"><div class="eyebrow">Why we come together</div><h2>Kindness is more powerful when shared.</h2><p>Our purpose is simple: bring willing hearts together and turn voluntary support into a meaningful meal sponsorship for the residents of Sneha Bhavan, Kalanjoor.</p></div>
-<div class="impact-grid"><article class="impact-card"><div class="num">01</div><h3>Give freely</h3><p>Every contribution is voluntary. You may choose any amount that feels right for you. There is no fixed contribution requirement.</p></article><article class="impact-card"><div class="num">02</div><h3>Track transparently</h3><p>Only payments checked and verified by the administrator are included in the public contribution progress.</p></article><article class="impact-card"><div class="num">03</div><h3>Make it meaningful</h3><p>Once the verified total reaches ₹6,000, a meal can be planned, handed over to the authorities and documented with updates.</p></article></div></div></section>
-<section id="progress"><div class="wrap"><div class="section-head"><div class="eyebrow">Open and accountable</div><h2>Every contribution moves us forward.</h2><p>Follow the verified contribution progress towards the ₹6,000 meal sponsorship goal.</p></div>
-<div class="progress-card"><div><h2>Our community contribution</h2><p id="progressSubtitle">Verified contributions towards the next meal sponsorship.</p><div class="bar"><span id="progressBar"></span></div><div class="progress-meta"><span id="progressLeft">₹0 verified</span><span>Goal: ₹6,000</span></div></div><div class="amount" id="progressAmount">₹0<small>verified so far</small></div></div></div></section>
-<section id="contribute" class="donate"><div class="wrap donate-grid"><div class="donate-copy"><div class="eyebrow">Be a part of something good</div><h2>Your kindness can become someone's happiness.</h2><p>Choose any amount you wish to contribute. Use UPI to make your payment, then submit the UTR/reference number so the administrator can verify it.</p>
-<div class="promise"><span>✧</span><span><b>Voluntary, always.</b><br>Contribute only what you are comfortable giving.</span></div><div class="promise"><span>✧</span><span><b>Verified, not assumed.</b><br>UPI payment screenshots or submitted references are not counted until checked by the administrator.</span></div><div class="promise"><span>✧</span><span><b>Public transparency.</b><br>Your personal contact details are not displayed on the public website.</span></div></div>
-<form class="donate-form" id="contributionForm">
-<h3>Make a contribution</h3><p>Complete your UPI payment and submit the payment reference below.</p>
-<div class="field"><label for="donorName">YOUR NAME</label><input id="donorName" name="name" maxlength="100" required placeholder="Enter your name"></div>
-<div class="row2"><div class="field"><label for="donorContact">CONTACT (OPTIONAL)</label><input id="donorContact" name="contact" maxlength="40" placeholder="Phone / WhatsApp"></div><div class="field"><label for="donorAmount">AMOUNT (₹)</label><input id="donorAmount" name="amount" type="number" min="1" max="10000000" step="1" required placeholder="Any amount"></div></div>
-<div class="field"><label for="donorUtr">UPI UTR / TRANSACTION REFERENCE</label><input id="donorUtr" name="utr" maxlength="80" required placeholder="Enter payment reference"></div>
-<div class="field"><label for="donorNote">MESSAGE (OPTIONAL)</label><input id="donorNote" name="note" maxlength="250" placeholder="A short message"></div>
-<div id="upiArea"><button class="btn gold" type="button" id="upiButton" onclick="startUPI()">Pay using UPI</button><p class="fine" id="upiHint">UPI payment details will appear here once the official UPI ID is configured.</p></div>
-<button class="btn" type="submit" style="width:100%;margin-top:8px">Submit payment reference</button>
-<p class="fine">Please submit only after making the payment. Your contribution remains pending until the administrator verifies the transaction. Do not submit bank passwords, OTPs or PINs.</p><div id="formStatus" class="status" role="status" aria-live="polite"></div>
-</form></div></section>
-<section id="updates" class="meals"><div class="wrap"><div class="section-head"><div class="eyebrow">Real updates, shared responsibly</div><h2>From intention to impact.</h2><p>Meal dates, handover records and photos will be published only after the relevant stage has genuinely happened.</p></div><div class="meal-grid" id="mealUpdates"><div class="meal"><h3>Updates are being prepared</h3><p>Verified meal records will appear here. We will never mark a meal as offered before it has actually been served.</p></div></div></div></section>
-<section id="transparency" class="transparency"><div class="wrap"><div class="section-head"><div class="eyebrow">Our promise</div><h2>Trust is built through transparency.</h2><p>We believe that kindness should be accompanied by clear records and responsible updates.</p></div><div class="trans-grid"><div class="trans"><b>Verified contribution totals</b><p>Only administrator-verified payments contribute to the public progress figure.</p></div><div class="trans"><b>Meal-by-meal records</b><p>Each sponsorship has its own planned date, handover details, receipt and final status.</p></div><div class="trans"><b>Respect for privacy</b><p>Contributor names and contact details remain private and are not displayed publicly.</p></div></div></div></section>
-<section class="cta"><div class="wrap"><h2>Kindness grows when we grow together.</h2><p>Thank you for being here, for caring, and for believing that small acts can create meaningful change.</p><a class="btn gold" href="#contribute">Join the Kindness Circle</a></div></section>
+<section class="content" id="meals"><h2 class="section-title">Meal Updates</h2><p class="lead">A meal is shown as offered only after it has actually been served and genuine photos have been added.</p><div class="meals" id="mealList"><p class="smallnote">Loading meal updates…</p></div></section>
+<section class="content" id="contact"><h2 class="section-title">Thank You for Your Kindness</h2><p class="lead">For volunteer enquiries and updates, use our <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog">Kindness Circle Interest Form</a>.</p></section>
 </main>
-<footer><div class="wrap foot"><div><strong>Kindness Circle</strong><small>Supporting meal sponsorship at Sneha Bhavan, Kalanjoor.</small></div><div><a href="#transparency">Transparency & accountability</a><br><a href="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec?page=admin" target="_blank" rel="noopener">Administrator login</a><small>Every kind heart matters.</small></div></div></footer>
-<iframe name="submissionFrame" id="submissionFrame" style="display:none"></iframe>
+<footer><strong>Kindness Circle</strong><p>Together for a Kinder World</p><p>Supporting Sneha Bhavan, Kalanjoor</p><p><a href="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec?page=admin">Admin Portal</a></p><small>Every contribution is voluntary. Public totals include verified contributions only.</small></footer>
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec";
-const WELCOME_MESSAGES = ["Welcome to Kindness Circle! Thank you for making kindness a part of your journey.","Your kindness can brighten someone's world. Thank you for being here!","A warm welcome! Every small act of love makes a big difference.","Thank you for visiting. Your presence is already a beautiful beginning.","Welcome! Together, we can turn compassion into meaningful action.","The world needs more kind hearts like yours. Thank you for joining us.","Every act of kindness creates a ripple of hope. Welcome!","Thank you for believing that even a small contribution matters.","Welcome to a place where caring becomes action.","Your kindness is a gift to someone who needs hope. Thank you!","A little love can go a long way. Thank you for being part of this circle.","Welcome! Let's make someone's day a little brighter.","Your visit reminds us that humanity is still full of goodness.","Thank you for choosing compassion over indifference.","Together, we can create moments that matter. Welcome!","Kindness costs nothing but can mean everything. Thank you for sharing it.","Welcome! You are part of something beautiful.","Every caring heart makes this world a better place. Thank you!","Your generosity can create memories of happiness. Welcome!","Thank you for stopping by and spreading a little hope.","Welcome to Kindness Circle, where every good heart belongs.","One kind thought can inspire a thousand kind actions.","Thank you for being someone who cares.","Your kindness may be someone's reason to smile today.","Welcome! Let's make compassion our common language.","A beautiful world begins with caring people like you.","Thank you for taking a moment to make a difference.","Your support is a reminder that no one should feel forgotten.","Welcome! Small steps, big hearts, meaningful change.","The greatest wealth is a heart that gives. Thank you!","Thank you for believing in the power of togetherness.","Welcome! Let's turn good intentions into good deeds.","Your kindness can bring warmth into another person's life.","A caring heart is one of life's greatest blessings. Thank you!","Welcome! Every contribution of love matters.","Thank you for helping hope find its way.","One circle, many hearts, one beautiful purpose. Welcome!","Your decision to care makes a difference.","Welcome! Be the reason someone believes in goodness.","Thank you for being a light in someone's life.","Kindness is never wasted. Thank you for sharing yours.","Welcome! Let's create happiness through simple acts of caring.","Your heart for others makes this world more beautiful.","Thank you for being part of a journey built on humanity.","Welcome! Together, we can make compassion visible.","A helping hand can change an entire day. Thank you!","Your kindness has the power to inspire others.","Welcome to a circle where every good deed counts.","Thank you for making room in your heart for others.","The smallest act of kindness can leave the biggest impression.","Welcome! Today is another opportunity to spread happiness.","Your care can become someone's cherished memory.","Thank you for choosing to make a positive difference.","A kind heart is a beautiful strength. Welcome!","Let's make generosity a habit and compassion a tradition.","Welcome! Your goodness is always worth sharing.","Thank you for helping build a world with more smiles.","Every person deserves care, dignity and happiness.","Your kindness makes our circle stronger. Welcome!","A better tomorrow begins with a caring heart today.","Thank you for being part of a meaningful cause.","Welcome! Let your kindness speak louder than words.","Someone's happiness may begin with your small gesture.","Your compassion is more valuable than you may realise.","Thank you for keeping humanity alive through kindness.","Welcome! Let's share hope, happiness and humanity.","Every generous heart adds beauty to this world.","You don't have to do something big to do something beautiful.","Thank you for making kindness matter.","Welcome! Together, ordinary people can do extraordinary good.","Your presence brings strength to our shared purpose.","A little care today can create a lifetime of memories.","Thank you for opening your heart to a good cause.","Welcome! Let us make every act of giving meaningful.","The best things in life grow when shared. Thank you!","Your kindness is a quiet form of greatness.","Welcome! May your goodness inspire someone today.","Thank you for being part of a movement of caring hearts.","One person can start a change. Many people can grow it.","Your kindness helps remind someone that they matter.","Welcome! Let generosity bring us closer.","Every smile we help create is a victory for humanity.","Thank you for believing that caring is everyone's responsibility.","A heart that helps is a heart that inspires.","Welcome! Let's make good things happen together.","Your kindness can reach places words cannot.","Thank you for making a difference in your own beautiful way.","A small act, offered with love, can mean the world.","Welcome to Kindness Circle. Your good heart belongs here.","Compassion makes us human. Thank you for practising it.","May your kindness return to the world in countless beautiful ways.","Welcome! Let's make every opportunity count for good.","Your generosity is a beautiful expression of humanity.","Thank you for helping create a brighter tomorrow.","Kindness is a language everyone understands. Welcome!","You are never too small to make a big difference.","Thank you for being willing to stand beside those in need.","Welcome! Together, let's turn hope into happiness.","A little kindness can make a difficult day easier.","Your visit is appreciated. Thank you for caring!","Welcome! The journey of kindness begins with one good heart.","Your generosity can make someone feel remembered.","Thank you for being part of something bigger than ourselves.","Let your kindness become someone's beautiful story.","Welcome! Every caring action brings us closer.","The world becomes brighter when people care for one another.","Thank you for sharing your time, thoughts and kindness.","A helping heart is a powerful heart. Welcome!","Your goodness can inspire goodness in others.","Welcome! Let's make compassion a daily practice.","Thank you for choosing to spread happiness rather than wait for it.","Even the smallest kindness can create lasting hope.","Your support makes this journey more meaningful.","Welcome! Together, we can make care reach further.","A kind heart never needs a reason to care.","Thank you for being a reason to believe in humanity.","Your kindness is a beautiful contribution to the world.","Welcome! Let's create a future filled with more caring hearts.","Goodness grows when it is shared. Thank you!","One thoughtful action can change someone's perspective forever.","Welcome! May this circle inspire kindness in every heart.","Thank you for making generosity part of your story.","Your compassion can bring comfort and hope.","Every good deed is a seed of a better world.","Welcome! Together, we can make kindness contagious.","Thank you for remembering those who need a little extra care.","A caring community begins with people like you.","Your kindness is a powerful message of hope.","Welcome! Let us celebrate the beauty of giving.","The greatest impact often begins with the smallest gesture.","Thank you for making humanity your priority.","Your kindness can make someone feel less alone.","Welcome! A world of care begins with us.","Every generous thought deserves to become a generous action.","Thank you for bringing warmth to this circle.","Kindness creates connections that money cannot measure.","Welcome! Let's make every day an opportunity to help.","Your good intentions can become someone's happy moment.","Thank you for standing for love, dignity and togetherness.","A little kindness can travel a very long way.","Welcome! Your heart can help make the world softer and kinder.","Every person we care for makes our community stronger.","Thank you for believing in the goodness of people.","Let us give not just with our hands, but with our hearts.","Welcome! Your kindness is always welcome here.","A community becomes beautiful when nobody is forgotten.","Thank you for helping turn compassion into action.","Your care can make an ordinary day extraordinary.","Welcome! Let's build a circle of endless goodness.","The world changes one caring action at a time.","Thank you for choosing to be part of the solution.","Your kindness may be small to you, but enormous to someone else.","Welcome! Let goodness guide everything we do.","When hearts come together, hope becomes stronger.","Thank you for making space for someone else's happiness.","Every kind gesture is a step towards a better world.","Welcome! Let's make someone's life a little easier.","Your compassion is a gift that keeps spreading.","Thank you for sharing the spirit of giving.","A kinder world is possible when we care together.","Welcome! Be proud of every little good thing you do.","Your kindness gives hope a place to grow.","Thank you for helping make someone's day brighter.","The beauty of humanity is found in how we care for others.","Welcome! Let's make love and kindness our shared purpose.","A generous heart can create extraordinary change.","Thank you for being a part of this journey of hope.","Your kindness is proof that little things matter.","Welcome! Together, every good heart makes a difference.","Let us never underestimate the power of a helping hand.","Thank you for caring beyond your own world.","Your kindness can inspire a chain of beautiful actions.","Welcome! Every visit brings another opportunity for goodness.","A heart full of kindness makes life richer.","Thank you for helping create a community that cares.","Your contribution of kindness is always meaningful.","Welcome! Let's make sure every smile has a reason.","Good people make good things possible. Thank you!","Kindness is the beginning of every meaningful change.","Thank you for being here and believing in togetherness.","Welcome! May your visit inspire one more act of kindness.","Your caring spirit makes this circle special.","Every act of giving tells someone, 'You are not forgotten.'","Thank you for helping hope reach someone who needs it.","Welcome! Let's make kindness stronger than distance.","The true value of giving is the happiness it creates.","Your heart can make a difference without making a noise.","Thank you for being a part of something filled with purpose.","Welcome! Let's make humanity our greatest achievement.","A little love, shared by many, can do wonderful things.","Your kindness is a reason for someone to smile.","Thank you for choosing a path of compassion.","Welcome! Together, we can make every act of care count.","The world needs actions of kindness, and your heart matters.","Every caring person makes our future a little brighter.","Thank you for helping us build a circle of hope.","Welcome! Let your good heart make a positive difference.","Kindness brings people together, one beautiful moment at a time.","Thank you for being part of the change you wish to see.","Welcome to Kindness Circle! May kindness grow through every heart that visits."];
-let currentWelcome = -1;
-function chooseWelcome(){
-  let next=Math.floor(Math.random()*WELCOME_MESSAGES.length);
-  if(WELCOME_MESSAGES.length>1 && next===currentWelcome) next=(next+1+Math.floor(Math.random()*(WELCOME_MESSAGES.length-1)))%WELCOME_MESSAGES.length;
-  currentWelcome=next;document.getElementById('welcomeMessage').textContent=WELCOME_MESSAGES[next];
+const API_URL="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec";
+const WELCOME_MESSAGES = [
+  "Thank you for choosing kindness today. We are grateful you are here.",
+  "Your kindness makes hope feel closer. We are grateful you are here.",
+  "Welcome. Thank you for being here with a caring heart. We are grateful you are here.",
+  "Every act of kindness matters. Thank you for being part of ours. We are grateful you are here.",
+  "Your presence brings warmth to this circle. We are grateful you are here.",
+  "Thank you for helping compassion travel further. We are grateful you are here.",
+  "Small acts, shared with love, can make a meaningful difference. We are grateful you are here.",
+  "Welcome to a place where caring hearts come together. We are grateful you are here.",
+  "Thank you for making generosity part of the story. We are grateful you are here.",
+  "Your kindness is a beautiful reason to keep going. We are grateful you are here.",
+  "Together, we can turn care into action. We are grateful you are here.",
+  "Thank you for standing with those who need support. We are grateful you are here.",
+  "May your kindness return to you in countless ways. We are grateful you are here.",
+  "Every caring heart adds strength to this circle. We are grateful you are here.",
+  "Thank you for sharing a moment with Kindness Circle. We are grateful you are here.",
+  "Your support helps us move forward with hope. We are grateful you are here.",
+  "Welcome. A kinder world begins with people like you. We are grateful you are here.",
+  "Thank you for believing that every person matters. We are grateful you are here.",
+  "Compassion grows when we share it. Thank you. We are grateful you are here.",
+  "Your visit itself is a reminder that kindness connects us. We are grateful you are here.",
+  "Thank you for choosing kindness today. Thank you for being part of this journey.",
+  "Your kindness makes hope feel closer. Thank you for being part of this journey.",
+  "Welcome. Thank you for being here with a caring heart. Thank you for being part of this journey.",
+  "Every act of kindness matters. Thank you for being part of ours. Thank you for being part of this journey.",
+  "Your presence brings warmth to this circle. Thank you for being part of this journey.",
+  "Thank you for helping compassion travel further. Thank you for being part of this journey.",
+  "Small acts, shared with love, can make a meaningful difference. Thank you for being part of this journey.",
+  "Welcome to a place where caring hearts come together. Thank you for being part of this journey.",
+  "Thank you for making generosity part of the story. Thank you for being part of this journey.",
+  "Your kindness is a beautiful reason to keep going. Thank you for being part of this journey.",
+  "Together, we can turn care into action. Thank you for being part of this journey.",
+  "Thank you for standing with those who need support. Thank you for being part of this journey.",
+  "May your kindness return to you in countless ways. Thank you for being part of this journey.",
+  "Every caring heart adds strength to this circle. Thank you for being part of this journey.",
+  "Thank you for sharing a moment with Kindness Circle. Thank you for being part of this journey.",
+  "Your support helps us move forward with hope. Thank you for being part of this journey.",
+  "Welcome. A kinder world begins with people like you. Thank you for being part of this journey.",
+  "Thank you for believing that every person matters. Thank you for being part of this journey.",
+  "Compassion grows when we share it. Thank you. Thank you for being part of this journey.",
+  "Your visit itself is a reminder that kindness connects us. Thank you for being part of this journey.",
+  "Thank you for choosing kindness today. Together, we can make care visible.",
+  "Your kindness makes hope feel closer. Together, we can make care visible.",
+  "Welcome. Thank you for being here with a caring heart. Together, we can make care visible.",
+  "Every act of kindness matters. Thank you for being part of ours. Together, we can make care visible.",
+  "Your presence brings warmth to this circle. Together, we can make care visible.",
+  "Thank you for helping compassion travel further. Together, we can make care visible.",
+  "Small acts, shared with love, can make a meaningful difference. Together, we can make care visible.",
+  "Welcome to a place where caring hearts come together. Together, we can make care visible.",
+  "Thank you for making generosity part of the story. Together, we can make care visible.",
+  "Your kindness is a beautiful reason to keep going. Together, we can make care visible.",
+  "Together, we can turn care into action. Together, we can make care visible.",
+  "Thank you for standing with those who need support. Together, we can make care visible.",
+  "May your kindness return to you in countless ways. Together, we can make care visible.",
+  "Every caring heart adds strength to this circle. Together, we can make care visible.",
+  "Thank you for sharing a moment with Kindness Circle. Together, we can make care visible.",
+  "Your support helps us move forward with hope. Together, we can make care visible.",
+  "Welcome. A kinder world begins with people like you. Together, we can make care visible.",
+  "Thank you for believing that every person matters. Together, we can make care visible.",
+  "Compassion grows when we share it. Thank you. Together, we can make care visible.",
+  "Your visit itself is a reminder that kindness connects us. Together, we can make care visible.",
+  "Thank you for choosing kindness today. Your kindness helps keep hope alive.",
+  "Your kindness makes hope feel closer. Your kindness helps keep hope alive.",
+  "Welcome. Thank you for being here with a caring heart. Your kindness helps keep hope alive.",
+  "Every act of kindness matters. Thank you for being part of ours. Your kindness helps keep hope alive.",
+  "Your presence brings warmth to this circle. Your kindness helps keep hope alive.",
+  "Thank you for helping compassion travel further. Your kindness helps keep hope alive.",
+  "Small acts, shared with love, can make a meaningful difference. Your kindness helps keep hope alive.",
+  "Welcome to a place where caring hearts come together. Your kindness helps keep hope alive.",
+  "Thank you for making generosity part of the story. Your kindness helps keep hope alive.",
+  "Your kindness is a beautiful reason to keep going. Your kindness helps keep hope alive.",
+  "Together, we can turn care into action. Your kindness helps keep hope alive.",
+  "Thank you for standing with those who need support. Your kindness helps keep hope alive.",
+  "May your kindness return to you in countless ways. Your kindness helps keep hope alive.",
+  "Every caring heart adds strength to this circle. Your kindness helps keep hope alive.",
+  "Thank you for sharing a moment with Kindness Circle. Your kindness helps keep hope alive.",
+  "Your support helps us move forward with hope. Your kindness helps keep hope alive.",
+  "Welcome. A kinder world begins with people like you. Your kindness helps keep hope alive.",
+  "Thank you for believing that every person matters. Your kindness helps keep hope alive.",
+  "Compassion grows when we share it. Thank you. Your kindness helps keep hope alive.",
+  "Your visit itself is a reminder that kindness connects us. Your kindness helps keep hope alive.",
+  "Thank you for choosing kindness today. Let us keep spreading goodness.",
+  "Your kindness makes hope feel closer. Let us keep spreading goodness.",
+  "Welcome. Thank you for being here with a caring heart. Let us keep spreading goodness.",
+  "Every act of kindness matters. Thank you for being part of ours. Let us keep spreading goodness.",
+  "Your presence brings warmth to this circle. Let us keep spreading goodness.",
+  "Thank you for helping compassion travel further. Let us keep spreading goodness.",
+  "Small acts, shared with love, can make a meaningful difference. Let us keep spreading goodness.",
+  "Welcome to a place where caring hearts come together. Let us keep spreading goodness.",
+  "Thank you for making generosity part of the story. Let us keep spreading goodness.",
+  "Your kindness is a beautiful reason to keep going. Let us keep spreading goodness.",
+  "Together, we can turn care into action. Let us keep spreading goodness.",
+  "Thank you for standing with those who need support. Let us keep spreading goodness.",
+  "May your kindness return to you in countless ways. Let us keep spreading goodness.",
+  "Every caring heart adds strength to this circle. Let us keep spreading goodness.",
+  "Thank you for sharing a moment with Kindness Circle. Let us keep spreading goodness.",
+  "Your support helps us move forward with hope. Let us keep spreading goodness.",
+  "Welcome. A kinder world begins with people like you. Let us keep spreading goodness.",
+  "Thank you for believing that every person matters. Let us keep spreading goodness.",
+  "Compassion grows when we share it. Thank you. Let us keep spreading goodness.",
+  "Your visit itself is a reminder that kindness connects us. Let us keep spreading goodness.",
+  "Thank you for choosing kindness today. Every caring gesture counts.",
+  "Your kindness makes hope feel closer. Every caring gesture counts.",
+  "Welcome. Thank you for being here with a caring heart. Every caring gesture counts.",
+  "Every act of kindness matters. Thank you for being part of ours. Every caring gesture counts.",
+  "Your presence brings warmth to this circle. Every caring gesture counts.",
+  "Thank you for helping compassion travel further. Every caring gesture counts.",
+  "Small acts, shared with love, can make a meaningful difference. Every caring gesture counts.",
+  "Welcome to a place where caring hearts come together. Every caring gesture counts.",
+  "Thank you for making generosity part of the story. Every caring gesture counts.",
+  "Your kindness is a beautiful reason to keep going. Every caring gesture counts.",
+  "Together, we can turn care into action. Every caring gesture counts.",
+  "Thank you for standing with those who need support. Every caring gesture counts.",
+  "May your kindness return to you in countless ways. Every caring gesture counts.",
+  "Every caring heart adds strength to this circle. Every caring gesture counts.",
+  "Thank you for sharing a moment with Kindness Circle. Every caring gesture counts.",
+  "Your support helps us move forward with hope. Every caring gesture counts.",
+  "Welcome. A kinder world begins with people like you. Every caring gesture counts.",
+  "Thank you for believing that every person matters. Every caring gesture counts.",
+  "Compassion grows when we share it. Thank you. Every caring gesture counts.",
+  "Your visit itself is a reminder that kindness connects us. Every caring gesture counts.",
+  "Thank you for choosing kindness today. We appreciate your generous spirit.",
+  "Your kindness makes hope feel closer. We appreciate your generous spirit.",
+  "Welcome. Thank you for being here with a caring heart. We appreciate your generous spirit.",
+  "Every act of kindness matters. Thank you for being part of ours. We appreciate your generous spirit.",
+  "Your presence brings warmth to this circle. We appreciate your generous spirit.",
+  "Thank you for helping compassion travel further. We appreciate your generous spirit.",
+  "Small acts, shared with love, can make a meaningful difference. We appreciate your generous spirit.",
+  "Welcome to a place where caring hearts come together. We appreciate your generous spirit.",
+  "Thank you for making generosity part of the story. We appreciate your generous spirit.",
+  "Your kindness is a beautiful reason to keep going. We appreciate your generous spirit.",
+  "Together, we can turn care into action. We appreciate your generous spirit.",
+  "Thank you for standing with those who need support. We appreciate your generous spirit.",
+  "May your kindness return to you in countless ways. We appreciate your generous spirit.",
+  "Every caring heart adds strength to this circle. We appreciate your generous spirit.",
+  "Thank you for sharing a moment with Kindness Circle. We appreciate your generous spirit.",
+  "Your support helps us move forward with hope. We appreciate your generous spirit.",
+  "Welcome. A kinder world begins with people like you. We appreciate your generous spirit.",
+  "Thank you for believing that every person matters. We appreciate your generous spirit.",
+  "Compassion grows when we share it. Thank you. We appreciate your generous spirit.",
+  "Your visit itself is a reminder that kindness connects us. We appreciate your generous spirit.",
+  "Thank you for choosing kindness today. Welcome to our circle of care.",
+  "Your kindness makes hope feel closer. Welcome to our circle of care.",
+  "Welcome. Thank you for being here with a caring heart. Welcome to our circle of care.",
+  "Every act of kindness matters. Thank you for being part of ours. Welcome to our circle of care.",
+  "Your presence brings warmth to this circle. Welcome to our circle of care.",
+  "Thank you for helping compassion travel further. Welcome to our circle of care.",
+  "Small acts, shared with love, can make a meaningful difference. Welcome to our circle of care.",
+  "Welcome to a place where caring hearts come together. Welcome to our circle of care.",
+  "Thank you for making generosity part of the story. Welcome to our circle of care.",
+  "Your kindness is a beautiful reason to keep going. Welcome to our circle of care.",
+  "Together, we can turn care into action. Welcome to our circle of care.",
+  "Thank you for standing with those who need support. Welcome to our circle of care.",
+  "May your kindness return to you in countless ways. Welcome to our circle of care.",
+  "Every caring heart adds strength to this circle. Welcome to our circle of care.",
+  "Thank you for sharing a moment with Kindness Circle. Welcome to our circle of care.",
+  "Your support helps us move forward with hope. Welcome to our circle of care.",
+  "Welcome. A kinder world begins with people like you. Welcome to our circle of care.",
+  "Thank you for believing that every person matters. Welcome to our circle of care.",
+  "Compassion grows when we share it. Thank you. Welcome to our circle of care.",
+  "Your visit itself is a reminder that kindness connects us. Welcome to our circle of care.",
+  "Thank you for choosing kindness today. May kindness guide your day.",
+  "Your kindness makes hope feel closer. May kindness guide your day.",
+  "Welcome. Thank you for being here with a caring heart. May kindness guide your day.",
+  "Every act of kindness matters. Thank you for being part of ours. May kindness guide your day.",
+  "Your presence brings warmth to this circle. May kindness guide your day.",
+  "Thank you for helping compassion travel further. May kindness guide your day.",
+  "Small acts, shared with love, can make a meaningful difference. May kindness guide your day.",
+  "Welcome to a place where caring hearts come together. May kindness guide your day.",
+  "Thank you for making generosity part of the story. May kindness guide your day.",
+  "Your kindness is a beautiful reason to keep going. May kindness guide your day.",
+  "Together, we can turn care into action. May kindness guide your day.",
+  "Thank you for standing with those who need support. May kindness guide your day.",
+  "May your kindness return to you in countless ways. May kindness guide your day.",
+  "Every caring heart adds strength to this circle. May kindness guide your day.",
+  "Thank you for sharing a moment with Kindness Circle. May kindness guide your day.",
+  "Your support helps us move forward with hope. May kindness guide your day.",
+  "Welcome. A kinder world begins with people like you. May kindness guide your day.",
+  "Thank you for believing that every person matters. May kindness guide your day.",
+  "Compassion grows when we share it. Thank you. May kindness guide your day.",
+  "Your visit itself is a reminder that kindness connects us. May kindness guide your day.",
+  "Thank you for choosing kindness today. Thank you for making a difference.",
+  "Your kindness makes hope feel closer. Thank you for making a difference.",
+  "Welcome. Thank you for being here with a caring heart. Thank you for making a difference.",
+  "Every act of kindness matters. Thank you for being part of ours. Thank you for making a difference.",
+  "Your presence brings warmth to this circle. Thank you for making a difference.",
+  "Thank you for helping compassion travel further. Thank you for making a difference.",
+  "Small acts, shared with love, can make a meaningful difference. Thank you for making a difference.",
+  "Welcome to a place where caring hearts come together. Thank you for making a difference.",
+  "Thank you for making generosity part of the story. Thank you for making a difference.",
+  "Your kindness is a beautiful reason to keep going. Thank you for making a difference.",
+  "Together, we can turn care into action. Thank you for making a difference.",
+  "Thank you for standing with those who need support. Thank you for making a difference.",
+  "May your kindness return to you in countless ways. Thank you for making a difference.",
+  "Every caring heart adds strength to this circle. Thank you for making a difference.",
+  "Thank you for sharing a moment with Kindness Circle. Thank you for making a difference.",
+  "Your support helps us move forward with hope. Thank you for making a difference.",
+  "Welcome. A kinder world begins with people like you. Thank you for making a difference.",
+  "Thank you for believing that every person matters. Thank you for making a difference.",
+  "Compassion grows when we share it. Thank you. Thank you for making a difference.",
+  "Your visit itself is a reminder that kindness connects us. Thank you for making a difference."
+];
+let currentUPI="",lastPostTime=0;
+document.getElementById("welcomeMessage").textContent=WELCOME_MESSAGES[Math.floor(Math.random()*WELCOME_MESSAGES.length)];
+const posters=[...document.querySelectorAll(".poster")],dots=[...document.querySelectorAll(".poster-dots button")];let posterIndex=Math.floor(Math.random()*posters.length);
+function showPoster(i){posters.forEach((p,n)=>p.classList.toggle("active",n===i));dots.forEach((d,n)=>d.classList.toggle("active",n===i));posterIndex=i;}
+dots.forEach((d,i)=>d.addEventListener("click",()=>showPoster(i)));
+showPoster(posterIndex);setInterval(()=>showPoster((posterIndex+1)%posters.length),6500);
+function loadPublic(){
+ const s=document.createElement("script");s.src=API_URL+"?action=publicData&callback=kcPublicData&_="+Date.now();
+ s.onerror=()=>{document.getElementById("progressNote").textContent="Progress information is temporarily unavailable.";};
+ document.body.appendChild(s);
 }
-function money(v){return '₹'+Number(v||0).toLocaleString('en-IN')}
-function loadPublicData(){
- if(!API_URL || API_URL.includes('PASTE_YOUR'))return;
- const cb='kcCallback_'+Date.now();
- window[cb]=function(d){renderPublic(d);delete window[cb];script.remove()};
- const script=document.createElement('script');script.src=API_URL+'?action=publicData&callback='+cb+'&_='+Date.now();
- script.onerror=()=>{delete window[cb]};document.body.appendChild(script);
+function kcPublicData(d){
+ if(!d||!d.ok)return;
+ currentUPI=d.upiId||"";
+ const amount=Number(d.verifiedAmount||0),target=Number(d.target||6000),pct=Math.min(100,amount/target*100);
+ document.getElementById("progressAmount").textContent="₹"+amount.toLocaleString("en-IN")+" / ₹"+target.toLocaleString("en-IN");
+ document.getElementById("progressFill").style.width=pct+"%";
+ document.getElementById("progressNote").textContent=pct>=100?"The verified contribution target has been reached. Meal planning can proceed.":"₹"+Math.max(0,target-amount).toLocaleString("en-IN")+" remaining to reach the meal target.";
+ document.getElementById("upiHint").textContent=currentUPI?"UPI ID: "+currentUPI+". Make your payment, then enter the UTR/reference number below.":"UPI payment details will appear here once the official UPI ID is configured.";
+ document.getElementById("upiButton").disabled=!currentUPI;
+ const list=document.getElementById("mealList");
+ list.innerHTML=(d.meals||[]).length?(d.meals||[]).map(m=>"<article class='meal'><span class='badge'>"+esc(m.status)+"</span><h3>"+esc(m.id)+"</h3><p>"+(m.plannedDate?"Planned date: "+esc(m.plannedDate):"Meal date to be announced")+"</p><p>"+esc(m.note||"")+"</p>"+(m.photos?"<p><a target='_blank' rel='noopener' href='"+esc(m.photos)+"'>View meal photos</a></p>":"")+"</article>").join(""):"<p class='smallnote'>No meal updates have been published yet.</p>";
 }
-function renderPublic(d){
- document.getElementById('progressAmount').innerHTML=money(d.verifiedTotal)+'<small>verified so far</small>';
- document.getElementById('progressLeft').textContent=money(d.verifiedTotal)+' verified';
- document.getElementById('progressBar').style.width=Math.min(100,Number(d.progress||0))+'%';
- document.getElementById('progressSubtitle').textContent='Last updated '+(d.updatedAt||'recently')+'. Only verified payments are counted.';
- const target=Number(d.target||6000);document.querySelector('.progress-meta span:last-child').textContent='Goal: '+money(target);
- const host=document.getElementById('mealUpdates');
- if(!d.meals||!d.meals.length)return;
- host.innerHTML=d.meals.map(m=>{
-   const proof=m.receiptUrl?'<p><a href="'+safeUrl(m.receiptUrl)+'" target="_blank" rel="noopener">View handover receipt</a></p>':'';
-   const photos=(m.photos||'').split(',').map(s=>s.trim()).filter(Boolean).map(u=>'<p><a href="'+safeUrl(u)+'" target="_blank" rel="noopener">View meal photo</a></p>').join('');
-   return '<article class="meal"><h3>'+escapeHtml(m.status||'Meal update')+'</h3><div class="meta">'+(m.plannedDate?'Planned date: '+escapeHtml(m.plannedDate):'Date to be announced')+'</div><div class="meta">'+(m.handoverDate?'Handover date: '+escapeHtml(m.handoverDate):'')+'</div><p>'+escapeHtml(m.publicNote||'Meal sponsorship update for Sneha Bhavan, Kalanjoor.')+'</p>'+proof+photos+'</article>';
- }).join('');
- if(d.upiReady){document.getElementById('upiHint').textContent='Use the official UPI payment option, then enter the UTR/reference number above.';document.getElementById('upiButton').disabled=false;}
-}
-function safeUrl(s){try{const u=new URL(s);return (u.protocol==='https:'||u.protocol==='http:')?u.href:'#'}catch(e){return '#'}}
-function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function startUPI(){
-  if(!API_URL||API_URL.includes('PASTE_YOUR')){showStatus('The payment connection is not configured yet. Please check back soon.',true);return}
-  // UPI ID is fetched through the public data endpoint and retained only in memory.
-  const cb='kcUpi_'+Date.now();window[cb]=d=>{delete window[cb];s.remove();if(!d.upiReady||!d.upiId){showStatus('The official UPI ID has not been added yet.',true);return}
-    const amt=document.getElementById('donorAmount').value;
-    const url='upi://pay?pa='+encodeURIComponent(d.upiId)+'&pn='+encodeURIComponent('Kindness Circle')+'&tn='+encodeURIComponent('Kindness Circle contribution')+(amt?'&am='+encodeURIComponent(amt):'')+'&cu=INR';
-    window.location.href=url;
-  };const s=document.createElement('script');s.src=API_URL+'?action=publicData&callback='+cb+'&_='+Date.now();document.body.appendChild(s);
+ if(!currentUPI){alert("The official UPI ID has not been configured yet.");return;}
+ const amount=document.querySelector('[name="amount"]').value;
+ if(!amount||Number(amount)<=0){alert("Enter the contribution amount first.");return;}
+ const url="upi://pay?pa="+encodeURIComponent(currentUPI)+"&pn="+encodeURIComponent("Kindness Circle")+"&am="+encodeURIComponent(amount)+"&cu=INR&tn="+encodeURIComponent("Voluntary contribution");
+ window.location.href=url;
 }
-function showStatus(t,err){const el=document.getElementById('formStatus');el.textContent=t;el.className='status show '+(err?'err':'ok')}
-document.getElementById('contributionForm').addEventListener('submit',function(e){
- e.preventDefault();
- if(!API_URL||API_URL.includes('PASTE_YOUR')){showStatus('The contribution form is not connected yet. Please try again after setup.',true);return}
- const amount=Number(donorAmount.value);if(!Number.isFinite(amount)||amount<=0){showStatus('Please enter a valid amount.',true);return}
- const form=e.currentTarget;const submit=form.querySelector('button[type="submit"]');submit.disabled=true;showStatus('Submitting your reference securely…',false);
- let received=false;
- function onMessage(ev){
-   if(ev.source!==document.getElementById('submissionFrame').contentWindow||!ev.data||typeof ev.data.ok!=='boolean')return;
-   received=true;window.removeEventListener('message',onMessage);submit.disabled=false;
-   showStatus(ev.data.message,!ev.data.ok);
-   if(ev.data.ok){form.reset();}
- }
- window.addEventListener('message',onMessage);
- const hidden=document.createElement('input');hidden.type='hidden';hidden.name='action';hidden.value='submitContribution';form.appendChild(hidden);
- form.action=API_URL;form.method='POST';form.target='submissionFrame';form.submit();hidden.remove();
- setTimeout(()=>{if(!received){window.removeEventListener('message',onMessage);submit.disabled=false;showStatus('We could not confirm the submission response. Please do not submit repeatedly. Check with the administrator before trying again.',true)}},12000);
+document.getElementById("contributionForm").addEventListener("submit",e=>{
+ const f=e.currentTarget;
+ if(!f.reportValidity())return;
+ document.getElementById("formStatus").textContent="Submitting your details…";
+ const old=Date.now();lastPostTime=old;
+ const timer=setTimeout(()=>{if(lastPostTime===old)document.getElementById("formStatus").textContent="We could not confirm the submission. Please check with the administrator before submitting again.";},12000);
+ window.addEventListener("message",function handler(ev){
+   if(ev.source!==document.getElementById("submitFrame").contentWindow)return;
+   if(!ev.data||typeof ev.data!=="object"||!("ok" in ev.data))return;
+   window.removeEventListener("message",handler);clearTimeout(timer);lastPostTime=0;
+   document.getElementById("formStatus").textContent=ev.data.message||"Submission received.";
+   if(ev.data.ok)f.reset();
+ });
 });
-chooseWelcome();loadPublicData();
+loadPublic();
+
+/* Original generated instrumental themes. Browser audio requires a visitor's first tap. */
+let audioCtx=null,musicOn=false,musicTimer=null,themeIndex=Math.floor(Math.random()*3),oscillators=[];
+const themes=[
+ {name:"Gentle Hope",notes:[261.63,329.63,392,523.25],bass:[130.81,164.81,196]},
+ {name:"Golden Light",notes:[293.66,369.99,440,587.33],bass:[146.83,185,220]},
+ {name:"Peaceful Giving",notes:[246.94,311.13,369.99,493.88],bass:[123.47,155.56,185]}
+];
+function playTheme(){
+ if(!audioCtx||!musicOn)return;
+ oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];
+ const t=themes[themeIndex],now=audioCtx.currentTime;
+ t.notes.forEach((freq,i)=>{
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+   o.type="sine";o.frequency.value=freq*(i===3?2:1);
+   g.gain.setValueAtTime(0.0001,now);g.gain.linearRampToValueAtTime(i===3?0.018:0.012,now+1.2);g.gain.setTargetAtTime(0.0001,now+5,1.1);
+   o.connect(g).connect(audioCtx.destination);o.start(now);o.stop(now+10);oscillators.push(o);
+ });
+ const bass=audioCtx.createOscillator(),bg=audioCtx.createGain();bass.type="triangle";bass.frequency.value=t.bass[themeIndex];bg.gain.setValueAtTime(0.0001,now);bg.gain.linearRampToValueAtTime(0.012,now+1.5);bg.gain.setTargetAtTime(0.0001,now+5,1.2);bass.connect(bg).connect(audioCtx.destination);bass.start(now);bass.stop(now+10);oscillators.push(bass);
+ document.getElementById("musicLabel").textContent=t.name+" • original gentle instrumental";
+}
+async function toggleMusic(){
+ const btn=document.getElementById("musicButton");
+ if(musicOn){musicOn=false;clearInterval(musicTimer);oscillators.forEach(o=>{try{o.stop()}catch(e){}});btn.textContent="▶ Play Music";return;}
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();musicOn=true;playTheme();musicTimer=setInterval(()=>{themeIndex=(themeIndex+1)%themes.length;playTheme();},11000);btn.textContent="Ⅱ Pause Music";}
+ catch(e){document.getElementById("musicLabel").textContent="Audio could not start in this browser.";}
+}
 </script>
 </body></html>
