@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#123d32" />
-  <meta name="description" content="Kindness Circle brings people together to support an orphanage through small, voluntary monthly contributions." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d32">
+  <meta name="description" content="Kindness Circle brings people together to support Sneha Bhavan, Kalanjoor through voluntary contributions.">
   <title>Kindness Circle | Small Giving, Shared Impact</title>
+
   <style>
     :root {
       --green: #123d32;
@@ -14,252 +16,605 @@
       --gold: #e6b85c;
       --ink: #18332b;
       --muted: #63756d;
-      --white: #fff;
       --paper: #fbfaf6;
     }
+
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+
     body {
-      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color: var(--ink); background: var(--paper); line-height: 1.6;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
     }
+
     a { color: inherit; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
-    header { background: var(--green); color: white; padding: 18px 0; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; font-size: 1.12rem; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; background: var(--gold); color: var(--green); font-size: 1.25rem; }
-    .nav a { text-decoration: none; font-size: .94rem; opacity: .92; }
-    .navlinks { display: flex; gap: 22px; align-items: center; }
-    .hero { background: radial-gradient(circle at 80% 20%, #2b7259 0, transparent 32%), linear-gradient(135deg, #123d32, #1d5a47); color: white; padding: 76px 0 82px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 42px; align-items: center; }
-    .eyebrow { color: #f3d99f; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: .76rem; }
-    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.05; margin: 14px 0 20px; letter-spacing: -2px; }
-    .hero p { color: #e3eee8; font-size: 1.12rem; max-width: 620px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 999px; text-decoration: none; font-weight: 800; border: 0; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+
+    .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      background: var(--green);
+      color: white;
+      padding: 18px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--green);
+      font-size: 1.25rem;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .navlinks a {
+      text-decoration: none;
+      font-size: .94rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+
     .btn:hover { transform: translateY(-2px); }
-    .btn-gold { background: var(--gold); color: #173a30; }
-    .btn-outline { border: 1px solid rgba(255,255,255,.55); color: white; background: transparent; }
-    .impact-card { background: #fff; color: var(--ink); border-radius: 28px; padding: 30px; box-shadow: 0 24px 70px rgba(0,0,0,.18); transform: rotate(1deg); }
-    .impact-card .small { color: var(--muted); font-size: .9rem; font-weight: 700; }
-    .big-number { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; color: var(--green); letter-spacing: -2px; line-height: 1.1; margin: 8px 0; }
-    .math { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #e7eee9; margin-top: 22px; padding-top: 18px; }
-    .math strong { display: block; font-size: 1.4rem; color: var(--green); }
-    .math span { color: var(--muted); font-size: .8rem; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #173a30;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.55);
+      color: white;
+      background: transparent;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, #2b7259 0, transparent 32%),
+        linear-gradient(135deg, #123d32, #1d5a47);
+      color: white;
+      padding: 76px 0 82px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: #f3d99f;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 800;
+      font-size: .76rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.6rem);
+      line-height: 1.05;
+      margin: 14px 0 20px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      color: #e3eee8;
+      font-size: 1.12rem;
+      max-width: 620px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .impact-card {
+      background: white;
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.18);
+    }
+
+    .impact-card .small {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .big-number {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
     section { padding: 74px 0; }
-    .section-head { max-width: 700px; margin-bottom: 32px; }
-    .kicker { color: var(--green2); text-transform: uppercase; letter-spacing: 1.7px; font-size: .75rem; font-weight: 900; }
-    h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -1px; }
-    .section-head p, .muted { color: var(--muted); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .step { background: white; border: 1px solid #e8eee9; border-radius: 20px; padding: 24px; }
-    .step-num { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--mint); color: var(--green); font-weight: 900; }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      color: var(--green2);
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: .75rem;
+      font-weight: 900;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin: 8px 0 12px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #e8eee9;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--mint);
+      color: var(--green);
+      font-weight: 900;
+    }
+
     .step h3 { margin: 16px 0 6px; }
-    .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
     .mission { background: var(--mint); }
-    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
-    .promise { background: white; border-radius: 22px; padding: 26px; }
-    .promise ul { padding-left: 20px; margin-bottom: 0; }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .promise {
+      background: white;
+      border-radius: 22px;
+      padding: 26px;
+    }
+
     .promise li { margin: 8px 0; }
-    .cta { background: var(--green); color: white; text-align: center; padding: 70px 20px; }
-    .cta p { color: #dce9e2; max-width: 650px; margin: 0 auto; }
+
+    .cta {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .cta p {
+      color: #dce9e2;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
     .cta .actions { justify-content: center; }
-    .notice { font-size: .86rem; color: #d2e2d9; margin-top: 18px !important; }
-    footer { background: #0d2d25; color: #c6d7ce; padding: 25px 0; font-size: .88rem; }
-    footer .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #173a30; color: white; padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 30px #0002; display: none; z-index: 10; }
+
+    .notice {
+      font-size: .86rem;
+      color: #d2e2d9;
+      margin-top: 18px !important;
+    }
+
+    footer {
+      background: #0d2d25;
+      color: #c6d7ce;
+      padding: 25px 0;
+      font-size: .88rem;
+    }
+
+    footer .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .admin-area {
+      background: #f1f3ef;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    .admin-btn {
+      display: inline-block;
+      background: #b8860b;
+      color: white;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
     @media (max-width: 760px) {
       .navlinks { display: none; }
+
       .hero { padding: 58px 0; }
-      .hero-grid, .mission-grid { grid-template-columns: 1fr; }
-      .impact-card { transform: none; }
+
+      .hero-grid,
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+
       section { padding: 56px 0; }
+
       .steps { grid-template-columns: 1fr; }
+
       h1 { letter-spacing: -1.3px; }
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand"><span class="brand-mark">♥</span><span>Kindness Circle</span></div>
-      <nav class="navlinks" aria-label="Main navigation">
-        <a href="#mission">Our mission</a>
-        <a href="#how">How it works</a>
-        <a href="#transparency">Transparency</a>
-      </nav>
-      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog">I'm interested</a>
+
+<header>
+  <div class="wrap nav">
+
+    <div class="brand">
+      <span class="brand-mark">♥</span>
+      <span>Kindness Circle</span>
     </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Small giving. Shared impact.</div>
-          <h1>Kindness grows<br/>when we give together.</h1>
-          <p>A simple community initiative bringing people together to support an orphanage through small, voluntary monthly contributions.</p>
-          <div class="actions">
-            <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog">I'm interested</a>
-            <button class="btn btn-outline" id="shareTop" type="button">Share with friends</button>
-          </div>
-        </div>
-        <div class="impact-card" aria-label="Monthly contribution example">
-          <div class="small">OUR INITIAL MONTHLY GOAL</div>
-          <div class="big-number">₹6,000</div>
-          <div class="muted">A shared goal made possible by many small acts of kindness.</div>
-          <div class="math">
-            <div><strong>120</strong><span>people</span></div>
-            <div><strong>₹50</strong><span>suggested monthly amount</span></div>
-            <div><strong>1</strong><span>shared purpose</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#mission">Our mission</a>
+      <a href="#how">How it works</a>
+      <a href="#transparency">Transparency</a>
+    </nav>
 
-    <section id="mission">
-      <div class="wrap mission-grid">
-        <div>
-          <div class="kicker">Why Kindness Circle?</div>
-          <h2>It isn't about how much one person gives.</h2>
-          <p class="muted">It's about what a group of caring people can achieve when they come together consistently. Our first goal is to build a willing community and support the selected orphanage in a transparent, responsible way.</p>
-        </div>
-        <div class="promise">
-          <h3>Our simple principles</h3>
-          <ul>
-            <li>Participation is completely voluntary.</li>
-            <li>No pressure, public ranking or shaming.</li>
-            <li>Clear updates about collections and donations.</li>
-            <li>Respect for the privacy of every participant.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <a class="btn btn-gold"
+       href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog"
+       target="_blank">
+      I'm interested
+    </a>
 
-    <section id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">How it works</div>
-          <h2>One small step at a time.</h2>
-          <p>We are beginning by understanding who is interested. There is no payment or registration on this first website.</p>
-        </div>
-        <div class="steps">
-          <article class="step"><div class="step-num">01</div><h3>Express interest</h3><p>Let us know that you would like to hear more about the initiative.</p></article>
-          <article class="step"><div class="step-num">02</div><h3>Learn the details</h3><p>We will share information about the orphanage, the process and how updates will be provided.</p></article>
-          <article class="step"><div class="step-num">03</div><h3>Choose freely</h3><p>If you decide to participate, you can contribute voluntarily. There is no obligation.</p></article>
-        </div>
-      </div>
-    </section>
+  </div>
+</header>
 
-    <section class="mission" id="transparency">
-      <div class="wrap mission-grid">
-        <div>
-          <div class="kicker">Trust matters</div>
-          <h2>Kindness should always be transparent.</h2>
-          <p class="muted">Before accepting contributions, the initiative will share the selected institution's details, confirm the official donation method and explain how donation records and updates will be maintained.</p>
-        </div>
-        <div class="promise">
-          <h3>Before any collection begins</h3>
-          <ul>
-            <li>Confirm the orphanage's identity and permission.</li>
-            <li>Verify its official bank or UPI details.</li>
-            <li>Explain how contributions will be recorded.</li>
-            <li>Share donation confirmation and a monthly summary.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<main>
 
-    <section class="cta" id="join">
-      <div class="wrap">
-        <div class="eyebrow">Be part of something meaningful</div>
-        <h2>Would you like to know more?</h2>
-        <p>If this idea speaks to you, send an expression of interest. It is only an indication of interest—not a payment promise or commitment.</p>
+  <section class="hero">
+    <div class="wrap hero-grid">
+
+      <div>
+        <div class="eyebrow">Small giving. Shared impact.</div>
+
+        <h1>
+          Kindness grows<br>
+          when we give together.
+        </h1>
+
+        <p>
+          A community initiative bringing people together
+          to support Sneha Bhavan, Kalanjoor through
+          voluntary contributions.
+        </p>
+
         <div class="actions">
-          <button class="btn btn-gold" id="interestBtn" type="button">Send “I'm interested”</button>
-          <button class="btn btn-outline" id="shareBottom" type="button">Invite a friend</button>
+
+          <a class="btn btn-gold"
+             href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog"
+             target="_blank">
+            I'm interested
+          </a>
+
+          <button class="btn btn-outline"
+                  id="shareTop"
+                  type="button">
+            Share with friends
+          </button>
+
         </div>
-        <p class="notice">This is an initial information website. It does not collect money or store personal details.</p>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span><strong>Kindness Circle</strong> · Together, we make a difference.</span>
-      <span>Voluntary giving · Transparency · Respect</span>
+      <div class="impact-card">
+        <div class="small">OUR INITIAL MEAL SPONSORSHIP GOAL</div>
+
+        <div class="big-number">₹6,000</div>
+
+        <div class="muted">
+          Many voluntary contributions coming together
+          to support one meal at Sneha Bhavan.
+        </div>
+
+      </div>
+
     </div>
-  </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
 
-  <script>
-    const inviteText = `❤️ Kindness Circle – A Small Contribution. A Big Difference.
+  <section id="mission">
+    <div class="wrap mission-grid">
 
-What if 120 of us come together and contribute just ₹50 per month?
-Together, we can aim to raise ₹6,000 every month to support an orphanage.
+      <div>
+        <div class="kicker">Our mission</div>
 
-Participation is completely voluntary. No pressure or commitment at this stage.
-If you are interested in learning more, reply: YES, I'M INTERESTED.
+        <h2>
+          It isn't about how much one person gives.
+        </h2>
 
-Let's see how much kindness we can create together. ❤️`;
+        <p class="muted">
+          It is about what a group of caring people can
+          achieve when they come together.
+          Every contribution is voluntary.
+          Everyone can choose their own amount.
+        </p>
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.style.display = 'block';
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => toast.style.display = 'none', 2800);
-    }
+        <p class="muted">
+          Our initiative aims to support
+          Sneha Bhavan, Kalanjoor.
+        </p>
+      </div>
 
-    async function shareMessage() {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Kindness Circle', text: inviteText, url: location.href });
-        } catch (e) {
-          if (e.name !== 'AbortError') showToast('Sharing was not available. Please copy the message.');
-        }
-      } else {
-        try {
-          await navigator.clipboard.writeText(inviteText + '\n' + location.href);
-          showToast('Invitation copied. Paste it into WhatsApp.');
-        } catch (e) {
-          showToast('Please copy the invitation text from the page.');
-        }
-      }
-    }
+      <div class="promise">
+        <h3>Our simple principles</h3>
 
-    async function expressInterest() {
-      const message = "Hello! I'm interested in learning more about Kindness Circle. Please share the details with me.";
-      if (navigator.share) {
-        try { await navigator.share({ title: 'Kindness Circle', text: message }); }
-        catch (e) { if (e.name !== 'AbortError') showToast('You can message the organiser directly when contact details are added.'); }
-      } else {
-        try {
-          await navigator.clipboard.writeText(message);
-          showToast('Message copied. Paste it into WhatsApp to send.');
-        } catch (e) {
-          showToast('Please contact the organiser to express interest.');
-        }
-      }
-    }
+        <ul>
+          <li>Participation is completely voluntary.</li>
+          <li>No fixed contribution amount.</li>
+          <li>No pressure or public ranking.</li>
+          <li>Transparent financial records.</li>
+          <li>Respect for participant privacy.</li>
+        </ul>
+      </div>
 
-    document.getElementById('shareTop').addEventListener('click', shareMessage);
-    document.getElementById('shareBottom').addEventListener('click', shareMessage);
-    document.getElementById('interestBtn').addEventListener('click', expressInterest);
-  </script>
-  <div style="text-align:center; padding:25px;">
-  <a href="https://docs.google.com/spreadsheets/d/1KHBZiANRooP2N098A3oqLkriP33lDXnaLIl7u_Sa19s/edit?usp=sharing"
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="kicker">How it works</div>
+
+        <h2>One small step at a time.</h2>
+
+        <p class="muted">
+          Every meal sponsorship follows a transparent
+          process. Contributions are voluntary.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3>Express interest</h3>
+          <p>
+            Let us know that you would like to learn
+            more about Kindness Circle.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-num">02</div>
+          <h3>Voluntary contributions</h3>
+          <p>
+            Choose whether to participate and contribute
+            any amount you wish.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3>Meal sponsorship</h3>
+          <p>
+            Once the verified collection reaches ₹6,000,
+            a meal date is planned and the handover
+            and meal updates are shared.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" id="transparency">
+    <div class="wrap mission-grid">
+
+      <div>
+        <div class="kicker">Trust matters</div>
+
+        <h2>
+          Kindness should always be transparent.
+        </h2>
+
+        <p class="muted">
+          We maintain records of verified contributions,
+          meal planning, financial handover and
+          completed meal sponsorships.
+        </p>
+      </div>
+
+      <div class="promise">
+        <h3>Our transparency commitment</h3>
+
+        <ul>
+          <li>Only verified contributions count towards the target.</li>
+          <li>A specific meal date is announced after planning.</li>
+          <li>Handover receipt is recorded.</li>
+          <li>Meal photos are published only after the meal is served.</li>
+          <li>Contributor contact details remain private.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta" id="join">
+    <div class="wrap">
+
+      <div class="eyebrow">Be part of something meaningful</div>
+
+      <h2>Would you like to know more?</h2>
+
+      <p>
+        Expressing interest is completely free.
+        It is not a payment promise or a commitment
+        to contribute.
+      </p>
+
+      <div class="actions">
+
+        <a class="btn btn-gold"
+           href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog"
+           target="_blank">
+          Register your interest
+        </a>
+
+        <button class="btn btn-outline"
+                id="shareBottom"
+                type="button">
+          Invite a friend
+        </button>
+
+      </div>
+
+      <p class="notice">
+        Kindness Circle · Sneha Bhavan, Kalanjoor
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>
+      <strong>Kindness Circle</strong>
+      · Together, we make a difference.
+    </span>
+
+    <span>
+      Voluntary giving · Transparency · Respect
+    </span>
+  </div>
+</footer>
+
+<div class="admin-area">
+  <a class="admin-btn"
+     href="https://script.google.com/macros/s/AKfycbyS7tYxzo1RWaPJMVcMzNR-xYpmeHzo9v44YaZrEKr9ZWaEJETSPjgAJx2DoxeaT-E9/exec"
      target="_blank"
-     rel="noopener noreferrer"
-     style="background:#b8860b;
-     color:white;
-     padding:12px 25px;
-     text-decoration:none;
-     border-radius:8px;
-     font-weight:bold;">
-     🔐 Admin – Interested People
+     rel="noopener noreferrer">
+    🔐 Admin – Interested People
   </a>
 </div>
+
+<script>
+  const inviteText =
+`❤️ Kindness Circle – Small Giving. Shared Impact.
+
+Let's come together to support Sneha Bhavan, Kalanjoor.
+
+Participation is completely voluntary.
+Everyone can choose their own contribution amount.
+
+Our initial meal sponsorship goal is ₹6,000.
+
+If you would like to learn more, register your interest here:
+https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog
+
+Together, let's make a difference. ❤️`;
+
+  async function shareMessage() {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Kindness Circle',
+          text: inviteText,
+          url: location.href
+        });
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          alert('Sharing was not available. Please try again.');
+        }
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(
+          inviteText + '\n' + location.href
+        );
+        alert('Invitation copied. You can share it on WhatsApp.');
+      } catch (e) {
+        alert('Please copy the invitation text and share it.');
+      }
+    }
+  }
+
+  document.getElementById('shareTop')
+    .addEventListener('click', shareMessage);
+
+  document.getElementById('shareBottom')
+    .addEventListener('click', shareMessage);
+</script>
+
 </body>
 </html>
