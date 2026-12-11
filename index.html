@@ -2,619 +2,485 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123d32">
-  <meta name="description" content="Kindness Circle brings people together to support Sneha Bhavan, Kalanjoor through voluntary contributions.">
-  <title>Kindness Circle | Small Giving, Shared Impact</title>
-
-  <style>
-    :root {
-      --green: #123d32;
-      --green2: #1d5a47;
-      --mint: #eaf4ee;
-      --gold: #e6b85c;
-      --ink: #18332b;
-      --muted: #63756d;
-      --paper: #fbfaf6;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.6;
-    }
-
-    a { color: inherit; }
-
-    .wrap {
-      width: min(1100px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    header {
-      background: var(--green);
-      color: white;
-      padding: 18px 0;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.12rem;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: var(--gold);
-      color: var(--green);
-      font-size: 1.25rem;
-    }
-
-    .navlinks {
-      display: flex;
-      gap: 22px;
-      align-items: center;
-    }
-
-    .navlinks a {
-      text-decoration: none;
-      font-size: .94rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 20px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 800;
-      border: 0;
-      cursor: pointer;
-      transition: transform .15s ease;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #173a30;
-    }
-
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,.55);
-      color: white;
-      background: transparent;
-    }
-
-    .hero {
-      background:
-        radial-gradient(circle at 80% 20%, #2b7259 0, transparent 32%),
-        linear-gradient(135deg, #123d32, #1d5a47);
-      color: white;
-      padding: 76px 0 82px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 42px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      color: #f3d99f;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 800;
-      font-size: .76rem;
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 4.6rem);
-      line-height: 1.05;
-      margin: 14px 0 20px;
-      letter-spacing: -2px;
-    }
-
-    .hero p {
-      color: #e3eee8;
-      font-size: 1.12rem;
-      max-width: 620px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .impact-card {
-      background: white;
-      color: var(--ink);
-      border-radius: 28px;
-      padding: 30px;
-      box-shadow: 0 24px 70px rgba(0,0,0,.18);
-    }
-
-    .impact-card .small {
-      color: var(--muted);
-      font-size: .9rem;
-      font-weight: 700;
-    }
-
-    .big-number {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 900;
-      color: var(--green);
-      line-height: 1.1;
-      margin: 8px 0;
-    }
-
-    section { padding: 74px 0; }
-
-    .section-head {
-      max-width: 700px;
-      margin-bottom: 32px;
-    }
-
-    .kicker {
-      color: var(--green2);
-      text-transform: uppercase;
-      letter-spacing: 1.7px;
-      font-size: .75rem;
-      font-weight: 900;
-    }
-
-    h2 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      line-height: 1.15;
-      margin: 8px 0 12px;
-    }
-
-    .muted { color: var(--muted); }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .step {
-      background: white;
-      border: 1px solid #e8eee9;
-      border-radius: 20px;
-      padding: 24px;
-    }
-
-    .step-num {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--mint);
-      color: var(--green);
-      font-weight: 900;
-    }
-
-    .step h3 { margin: 16px 0 6px; }
-
-    .step p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .mission { background: var(--mint); }
-
-    .mission-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 34px;
-      align-items: center;
-    }
-
-    .promise {
-      background: white;
-      border-radius: 22px;
-      padding: 26px;
-    }
-
-    .promise li { margin: 8px 0; }
-
-    .cta {
-      background: var(--green);
-      color: white;
-      text-align: center;
-      padding: 70px 20px;
-    }
-
-    .cta p {
-      color: #dce9e2;
-      max-width: 650px;
-      margin: 0 auto;
-    }
-
-    .cta .actions { justify-content: center; }
-
-    .notice {
-      font-size: .86rem;
-      color: #d2e2d9;
-      margin-top: 18px !important;
-    }
-
-    footer {
-      background: #0d2d25;
-      color: #c6d7ce;
-      padding: 25px 0;
-      font-size: .88rem;
-    }
-
-    footer .foot {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .admin-area {
-      background: #f1f3ef;
-      text-align: center;
-      padding: 28px 15px;
-    }
-
-    .admin-btn {
-      display: inline-block;
-      background: #b8860b;
-      color: white;
-      padding: 12px 25px;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    @media (max-width: 760px) {
-      .navlinks { display: none; }
-
-      .hero { padding: 58px 0; }
-
-      .hero-grid,
-      .mission-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section { padding: 56px 0; }
-
-      .steps { grid-template-columns: 1fr; }
-
-      h1 { letter-spacing: -1.3px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<meta name="description" content="Kindness Circle — transparent community meal support for Sneha Bhavan, Kalanjoor.">
+<title>Kindness Circle | Sneha Bhavan, Kalanjoor</title>
+<style>
+:root{--green:#123d32;--green2:#1d5a47;--mint:#eaf4ee;--gold:#e6b85c;--ink:#18332b;--muted:#63756d;--paper:#fbfaf6;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+header{background:var(--green);color:#fff;padding:15px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:1.15rem;font-weight:800}
+.navlinks{display:flex;gap:20px}
+.nav a{color:white;text-decoration:none}
+.btn{display:inline-block;border:0;border-radius:99px;padding:12px 18px;background:var(--gold);color:#173a30;text-decoration:none;font-weight:800;cursor:pointer}
+.adminBtn{background:#fff;color:var(--green)!important;border:2px solid var(--gold)}
+.hero{background:radial-gradient(circle at 80% 20%,#2b7259 0,transparent 32%),linear-gradient(135deg,#123d32,#1d5a47);color:white;padding:68px 0}
+.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.eyebrow,.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:1.8px;font-weight:800;color:#f3d99f}
+.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.06;letter-spacing:-1.5px;margin:12px 0}
+.hero p{font-size:1.08rem;color:#e3eee8;max-width:640px}
+.card{background:white;color:var(--ink);border-radius:22px;padding:25px;box-shadow:0 20px 55px #0002}
+.card h2{margin:0 0 8px}
+.big{font-size:clamp(2.6rem,6vw,4rem);font-weight:900;color:var(--green);line-height:1.15}
+.muted{color:var(--muted)}
+section{padding:65px 0}
+.sectionHead{max-width:720px;margin-bottom:25px}
+.sectionHead h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:7px 0}
+.kicker{color:var(--green2)}
+.progress{height:16px;background:#e7eee9;border-radius:99px;overflow:hidden;margin:15px 0}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#1d5a47,#e6b85c);transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f5f8f5;border-radius:12px;padding:12px}
+.stat strong{display:block;font-size:1.35rem;color:var(--green)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.steps,.gallery,.mealList{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step,.photo,.meal{background:#fff;border:1px solid #e5ece7;border-radius:16px;padding:20px}
+.step b{color:var(--green);font-size:1.3rem}
+.mission{background:var(--mint)}
+.transparency{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.photo{padding:0;overflow:hidden}
+.photo img{width:100%;height:220px;object-fit:cover;display:block}
+.photo .placeholder{height:220px;display:grid;place-items:center;background:linear-gradient(135deg,#e7efe9,#d5e4d9);color:#49675a;text-align:center;padding:20px}
+.photo p{padding:0 15px}
+.meal{padding:18px}
+.tag{display:inline-block;padding:4px 9px;border-radius:99px;background:#edf4ef;color:#1b5a43;font-size:.76rem;font-weight:700}
+.meal a{color:var(--green2);font-weight:700}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.85rem;font-weight:700}
+.field input,.field select,.field textarea{padding:12px;border:1px solid #cbd8cf;border-radius:9px;font:inherit;width:100%;background:white}
+.full{grid-column:1/-1}
+.notice{font-size:.84rem;color:var(--muted)}
+.cta{background:var(--green);color:white;text-align:center}
+.cta h2{font-size:2.2rem}
+.cta p{color:#dce9e2}
+.cta .btn{margin:5px}
+footer{background:#0d2d25;color:#c6d7ce;padding:24px 0;font-size:.88rem}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#motivation{position:fixed;inset:0;background:#071b14a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+.pop{width:min(440px,100%);background:#fffdf7;border-radius:22px;padding:28px;text-align:center;box-shadow:0 25px 80px #0005;border:1px solid #e8d39a;animation:popin .35s ease}
+.pop .heart{font-size:2rem}
+.pop h2{color:var(--green);margin:8px 0}
+.pop p{font-size:1.08rem;color:#40594c}
+.pop button{margin-top:12px}
+.close{background:var(--green);color:white}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173a30;color:white;padding:12px 18px;border-radius:99px;display:none;z-index:120;max-width:90%;text-align:center}
+@keyframes popin{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+.navlinks{display:none}
+.hero{padding:50px 0}
+.heroGrid,.transparency{grid-template-columns:1fr}
+.steps,.gallery,.mealList{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}
+.formGrid{grid-template-columns:1fr}
+.full{grid-column:auto}
+section{padding:48px 0}
+}
+</style>
 </head>
 
 <body>
-
 <header>
-  <div class="wrap nav">
-
-    <div class="brand">
-      <span class="brand-mark">♥</span>
-      <span>Kindness Circle</span>
-    </div>
-
-    <nav class="navlinks" aria-label="Main navigation">
-      <a href="#mission">Our mission</a>
-      <a href="#how">How it works</a>
-      <a href="#transparency">Transparency</a>
-    </nav>
-
-    <a class="btn btn-gold"
-       href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog"
-       target="_blank">
-      I'm interested
-    </a>
-
-  </div>
+<div class="wrap nav">
+<div class="brand">♥ Kindness Circle</div>
+<nav class="navlinks">
+<a href="#about">About</a>
+<a href="#fund">Meal Fund</a>
+<a href="#meals">Meal Updates</a>
+<a href="#contribute">Report Contribution</a>
+</nav>
+<div>
+<a class="btn" href="#contribute">Take part</a>
+<a class="btn adminBtn" href="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec" target="_blank" rel="noopener">Admin – Interested People</a>
+</div>
+</div>
 </header>
 
 <main>
+<section class="hero">
+<div class="wrap heroGrid">
+<div>
+<div class="eyebrow">Small acts · Shared kindness · Full transparency</div>
+<h1>Together, let's serve a meal with love.</h1>
+<p>Kindness Circle brings caring people together to support <strong>Sneha Bhavan, Kalanjoor</strong>. Every contribution is voluntary. Every meal update will be documented.</p>
+<a class="btn" href="#fund">View meal fund</a>
+</div>
+<div class="card">
+<div class="kicker">Our meal contribution target</div>
+<div class="big">₹6,000</div>
+<p class="muted">When verified contributions reach ₹6,000, we will plan a meal date and hand over the collected amount to the institution's authorities.</p>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="stats">
+<div class="stat"><strong id="collected">₹0</strong><span>Verified amount</span></div>
+<div class="stat"><strong id="remaining">₹6,000</strong><span>Remaining</span></div>
+<div class="stat"><strong id="verifiedCount">0</strong><span>Verified reports</span></div>
+</div>
+<p class="notice" id="fundStatus">Loading verified collection information…</p>
+</div>
+</div>
+</section>
 
-  <section class="hero">
-    <div class="wrap hero-grid">
+<section id="about">
+<div class="wrap transparency">
+<div>
+<div class="kicker">Our purpose</div>
+<h2>Kindness Circle · Sneha Bhavan, Kalanjoor</h2>
+<p class="muted">We are building a community initiative to support meal arrangements at Sneha Bhavan. Contributions are voluntary; no person is expected to give a fixed amount. The focus is collective care, honest records and respectful support.</p>
+</div>
+<div class="card">
+<h3>Our transparency promise</h3>
+<ul>
+<li>Only verified receipts or confirmed payments count towards the public total.</li>
+<li>When the target is reached, the planned meal date will be announced.</li>
+<li>The handover receipt will be uploaded for that meal.</li>
+<li>Meal photographs will be uploaded after the meal has actually been served.</li>
+<li>Private donor contact details will not be displayed publicly.</li>
+</ul>
+</div>
+</div>
+</section>
 
-      <div>
-        <div class="eyebrow">Small giving. Shared impact.</div>
+<section class="mission" id="fund">
+<div class="wrap">
+<div class="sectionHead">
+<div class="kicker">How the meal fund works</div>
+<h2>One clear process, from collection to meal.</h2>
+<p class="muted">The ₹6,000 target is for a meal cycle. You may contribute any amount you choose. Please report only contributions that you have actually made.</p>
+</div>
+<div class="steps">
+<article class="step"><b>01 · Collect</b><h3>Voluntary contributions</h3><p>Reports are checked by the admin. Pending reports are not included in the public total.</p></article>
+<article class="step"><b>02 · Plan & hand over</b><h3>Announce the meal date</h3><p>Once ₹6,000 is verified, the date is planned and the amount is handed to the authorities. The receipt is uploaded.</p></article>
+<article class="step"><b>03 · Share proof</b><h3>Meal offered</h3><p>After the meal is served, the status is updated and genuine photographs are shared against that date.</p></article>
+</div>
+</div>
+</section>
 
-        <h1>
-          Kindness grows<br>
-          when we give together.
-        </h1>
+<section id="meals">
+<div class="wrap">
+<div class="sectionHead">
+<div class="kicker">Public records</div>
+<h2>Meal dates & updates</h2>
+<p class="muted">Follow each meal cycle from collection to the completed meal. Records are displayed newest first.</p>
+</div>
+<div id="mealList" class="mealList"><p class="muted">Loading meal records…</p></div>
+</div>
+</section>
 
-        <p>
-          A community initiative bringing people together
-          to support Sneha Bhavan, Kalanjoor through
-          voluntary contributions.
-        </p>
+<section class="mission" id="gallery">
+<div class="wrap">
+<div class="sectionHead">
+<div class="kicker">The institution we support</div>
+<h2>Sneha Bhavan, Kalanjoor</h2>
+<p class="muted">Genuine photographs of the institution will be shared here after they are provided and approved for publication.</p>
+</div>
+<div id="orphanageGallery" class="gallery">
+<div class="photo"><div class="placeholder">Sneha Bhavan photographs will appear here once uploaded by the administrator.</div></div>
+</div>
+<div class="sectionHead" style="margin-top:38px">
+<div class="kicker">Shared moments</div>
+<h2>Meal photographs</h2>
+<p class="muted">Meal photographs will be published only after the corresponding meal has actually been offered.</p>
+</div>
+<div id="gallery" class="gallery">
+<div class="photo"><div class="placeholder">Meal photographs will appear here after the first meal is offered.</div></div>
+</div>
+</div>
+</section>
 
-        <div class="actions">
+<section id="contribute">
+<div class="wrap">
+<div class="sectionHead">
+<div class="kicker">Already contributed?</div>
+<h2>Submit your contribution details</h2>
+<p class="muted">This form records a contribution report; it does not collect a payment. Your report remains pending until the Kindness Circle admin verifies it.</p>
+</div>
+<div class="card">
+<form id="contributionForm" method="post" target="submitFrame">
+<input type="hidden" name="action" value="submitContribution">
+<input type="hidden" name="mealId" id="mealId">
+<div class="formGrid">
+<div class="field"><label for="donorName">Name (optional)</label><input id="donorName" name="name" maxlength="100" placeholder="Your name"></div>
+<div class="field"><label for="amount">Amount contributed (₹) *</label><input id="amount" name="amount" type="number" min="1" max="10000000" step="0.01" required placeholder="Enter any amount"></div>
+<div class="field"><label for="contributionDate">Date of contribution *</label><input id="contributionDate" name="contributionDate" type="date" required></div>
+<div class="field"><label for="method">Payment method *</label>
+<select id="method" name="method" required>
+<option value="">Select</option><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option>
+</select>
+</div>
+<div class="field full"><label for="reference">Payment reference / note (optional)</label><input id="reference" name="reference" maxlength="160" placeholder="UPI reference or brief note"></div>
+<div class="field full"><label for="note">Message (optional)</label><textarea id="note" name="note" rows="2" maxlength="250" placeholder="A short note"></textarea></div>
+<div class="full">
+<button class="btn" id="submitBtn" type="submit">Submit contribution report</button>
+<p class="notice">Please do not enter bank passwords, OTPs or other confidential information. Do not report a contribution that has not actually been made.</p>
+</div>
+</div>
+</form>
+<iframe name="submitFrame" id="submitFrame" title="Contribution submission" style="display:none"></iframe>
+<p id="formMessage" class="notice" aria-live="polite"></p>
+</div>
+</div>
+</section>
 
-          <a class="btn btn-gold"
-             href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog"
-             target="_blank">
-            I'm interested
-          </a>
-
-          <button class="btn btn-outline"
-                  id="shareTop"
-                  type="button">
-            Share with friends
-          </button>
-
-        </div>
-      </div>
-
-      <div class="impact-card">
-        <div class="small">OUR INITIAL MEAL SPONSORSHIP GOAL</div>
-
-        <div class="big-number">₹6,000</div>
-
-        <div class="muted">
-          Many voluntary contributions coming together
-          to support one meal at Sneha Bhavan.
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <section id="mission">
-    <div class="wrap mission-grid">
-
-      <div>
-        <div class="kicker">Our mission</div>
-
-        <h2>
-          It isn't about how much one person gives.
-        </h2>
-
-        <p class="muted">
-          It is about what a group of caring people can
-          achieve when they come together.
-          Every contribution is voluntary.
-          Everyone can choose their own amount.
-        </p>
-
-        <p class="muted">
-          Our initiative aims to support
-          Sneha Bhavan, Kalanjoor.
-        </p>
-      </div>
-
-      <div class="promise">
-        <h3>Our simple principles</h3>
-
-        <ul>
-          <li>Participation is completely voluntary.</li>
-          <li>No fixed contribution amount.</li>
-          <li>No pressure or public ranking.</li>
-          <li>Transparent financial records.</li>
-          <li>Respect for participant privacy.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-
-      <div class="section-head">
-        <div class="kicker">How it works</div>
-
-        <h2>One small step at a time.</h2>
-
-        <p class="muted">
-          Every meal sponsorship follows a transparent
-          process. Contributions are voluntary.
-        </p>
-      </div>
-
-      <div class="steps">
-
-        <article class="step">
-          <div class="step-num">01</div>
-          <h3>Express interest</h3>
-          <p>
-            Let us know that you would like to learn
-            more about Kindness Circle.
-          </p>
-        </article>
-
-        <article class="step">
-          <div class="step-num">02</div>
-          <h3>Voluntary contributions</h3>
-          <p>
-            Choose whether to participate and contribute
-            any amount you wish.
-          </p>
-        </article>
-
-        <article class="step">
-          <div class="step-num">03</div>
-          <h3>Meal sponsorship</h3>
-          <p>
-            Once the verified collection reaches ₹6,000,
-            a meal date is planned and the handover
-            and meal updates are shared.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="mission" id="transparency">
-    <div class="wrap mission-grid">
-
-      <div>
-        <div class="kicker">Trust matters</div>
-
-        <h2>
-          Kindness should always be transparent.
-        </h2>
-
-        <p class="muted">
-          We maintain records of verified contributions,
-          meal planning, financial handover and
-          completed meal sponsorships.
-        </p>
-      </div>
-
-      <div class="promise">
-        <h3>Our transparency commitment</h3>
-
-        <ul>
-          <li>Only verified contributions count towards the target.</li>
-          <li>A specific meal date is announced after planning.</li>
-          <li>Handover receipt is recorded.</li>
-          <li>Meal photos are published only after the meal is served.</li>
-          <li>Contributor contact details remain private.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="cta" id="join">
-    <div class="wrap">
-
-      <div class="eyebrow">Be part of something meaningful</div>
-
-      <h2>Would you like to know more?</h2>
-
-      <p>
-        Expressing interest is completely free.
-        It is not a payment promise or a commitment
-        to contribute.
-      </p>
-
-      <div class="actions">
-
-        <a class="btn btn-gold"
-           href="https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog"
-           target="_blank">
-          Register your interest
-        </a>
-
-        <button class="btn btn-outline"
-                id="shareBottom"
-                type="button">
-          Invite a friend
-        </button>
-
-      </div>
-
-      <p class="notice">
-        Kindness Circle · Sneha Bhavan, Kalanjoor
-      </p>
-
-    </div>
-  </section>
-
+<section class="cta">
+<div class="wrap">
+<h2>Your kindness is our strength.</h2>
+<p>Thank you for helping create a community where care becomes action.</p>
+<a class="btn" href="#meals">See meal updates</a>
+<a class="btn" href="#contribute">Report a contribution</a>
+<a class="btn adminBtn" href="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec" target="_blank" rel="noopener">Admin Dashboard</a>
+</div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <span>
-      <strong>Kindness Circle</strong>
-      · Together, we make a difference.
-    </span>
-
-    <span>
-      Voluntary giving · Transparency · Respect
-    </span>
-  </div>
+<div class="wrap foot">
+<span><strong>Kindness Circle</strong> · Sneha Bhavan, Kalanjoor</span>
+<span>Voluntary giving · Transparency · Respect</span>
+<a href="https://script.google.com/macros/s/AKfycbwkhyXibo8UnblZ_zFh7-ik0d0eEqLFYK7s5xLR9e2hmsYiil5kF4G0v9LT2c0u0iIg/exec" target="_blank" rel="noopener" style="color:#fff">Admin Login</a>
+</div>
 </footer>
 
-<div class="admin-area">
-  <a class="admin-btn"
-     href="https://script.google.com/macros/s/AKfycbyS7tYxzo1RWaPJMVcMzNR-xYpmeHzo9v44YaZrEKr9ZWaEJETSPjgAJx2DoxeaT-E9/exec"
-     target="_blank"
-     rel="noopener noreferrer">
-    🔐 Admin – Interested People
-  </a>
+<div id="motivation" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+<div class="pop">
+<div class="heart">💚</div>
+<h2 id="popTitle">Hello, Volunteer!</h2>
+<p id="popText"></p>
+<button class="btn close" id="closePop">Continue</button>
 </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  const inviteText =
-`❤️ Kindness Circle – Small Giving. Shared Impact.
+/* Keep the existing public-data backend separate from the new admin deployment. */
+const API_URL='https://script.google.com/macros/s/AKfycbyS7tYxzo1RWaPJMVcMzNR-xYpmeHzo9v44YaZrEKr9ZWaEJETSPjgAJx2DoxeaT-E9/exec';
 
-Let's come together to support Sneha Bhavan, Kalanjoor.
+const messages=[
+"Your helping heart is the strength behind this circle. Thank you for being here.",
+"A little kindness can travel much farther than we imagine. Your presence matters.",
+"People like you remind us that compassion is still powerful. Welcome, volunteer!",
+"Every caring thought is a beginning. Together, we can turn it into action.",
+"Your willingness to help gives this initiative its real strength. Thank you!",
+"Kindness is not measured by the size of a gift, but by the heart behind it.",
+"One community, many caring hands, one meaningful purpose. We are glad you joined us.",
+"Your time, encouragement and kindness can make a difference. Welcome!",
+"Goodness grows when people choose to stand together. Thank you for being one of them.",
+"Your helping mentality inspires hope. This circle is stronger because of people like you.",
+"Small steps taken with love can create meaningful change. Thank you for visiting.",
+"Compassion connects us beyond distance. Your support means a lot.",
+"Every volunteer brings something valuable: a caring heart. Welcome to Kindness Circle!",
+"Together, we can make kindness visible through honest action.",
+"Your presence is a reminder that caring people are everywhere. Thank you!",
+"A generous spirit is a beautiful strength. Keep sharing it with the world.",
+"Helping is not about being great; it is about doing good when we can.",
+"Your kindness can encourage another person to care too. That is how circles grow.",
+"Thank you for choosing compassion. Your support gives this mission momentum.",
+"Every good deed begins with someone who cares. We are happy you are here.",
+"Your thoughtfulness makes this community warmer and stronger.",
+"Kindness is a language everyone understands. Thank you for speaking it.",
+"Together, ordinary people can make extraordinary moments of care.",
+"Your encouragement is valuable. Never underestimate the good you can inspire.",
+"One caring community can make a meaningful difference, one meal at a time.",
+"Welcome! Your willingness to help is the heart of Kindness Circle.",
+"Giving is always a choice; caring is a strength. Thank you for bringing both.",
+"Your kindness does not need an audience to matter. It simply matters.",
+"May your good intentions inspire many more acts of kindness.",
+"Thank you for being part of a community that believes in sharing and caring.",
+"Every helping hand adds hope. We are grateful for yours.",
+"Your compassion is a quiet kind of strength. Welcome, friend!",
+"Kindness becomes powerful when it is joined with honesty and action.",
+"Your visit itself helps spread awareness. Thank you for taking an interest.",
+"Together, we can turn concern into thoughtful, transparent support.",
+"A caring heart can brighten someone else's day. Thank you for being here.",
+"Your positive spirit helps keep this circle moving forward.",
+"May the kindness you share return to you in beautiful ways.",
+"Real change begins with people who care enough to take a small step.",
+"Thank you for believing that every person deserves dignity and care.",
+"Your support is more than a contribution; it is a message of solidarity.",
+"Let kindness be the reason we connect and the action that keeps us together.",
+"Every meal shared with care tells a story of community.",
+"Your helping mentality gives others courage to join in. Welcome!",
+"Kindness grows when we share responsibility, updates and gratitude.",
+"Thank you for making space in your day for a meaningful cause.",
+"Your good heart is a strength. Let us use it to build something positive.",
+"Together, we can make every step accountable and every act meaningful.",
+"Welcome to Kindness Circle — where caring hearts come together.",
+"Your presence matters. Thank you for helping kindness find its way."
+];
 
-Participation is completely voluntary.
-Everyone can choose their own contribution amount.
+function showMotivation(){
+ const i=Math.floor(Math.random()*messages.length);
+ document.getElementById('popText').textContent=messages[i];
+ document.getElementById('motivation').style.display='flex';
+}
 
-Our initial meal sponsorship goal is ₹6,000.
+document.getElementById('closePop').addEventListener('click',()=>{
+ document.getElementById('motivation').style.display='none';
+});
 
-If you would like to learn more, register your interest here:
-https://docs.google.com/forms/d/e/1FAIpQLSc4zpeGDJaOpuk-MmUDH-JVQeMGQzn6HaV0PesU3nrwPj1xMw/viewform?usp=dialog
+document.getElementById('motivation').addEventListener('click',e=>{
+ if(e.target.id==='motivation')e.currentTarget.style.display='none';
+});
 
-Together, let's make a difference. ❤️`;
+window.addEventListener('load',()=>setTimeout(showMotivation,650));
 
-  async function shareMessage() {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Kindness Circle',
-          text: inviteText,
-          url: location.href
-        });
-      } catch (e) {
-        if (e.name !== 'AbortError') {
-          alert('Sharing was not available. Please try again.');
-        }
-      }
-    } else {
-      try {
-        await navigator.clipboard.writeText(
-          inviteText + '\n' + location.href
-        );
-        alert('Invitation copied. You can share it on WhatsApp.');
-      } catch (e) {
-        alert('Please copy the invitation text and share it.');
-      }
-    }
+function toast(t){
+ const el=document.getElementById('toast');
+ el.textContent=t;
+ el.style.display='block';
+ setTimeout(()=>el.style.display='none',4500);
+}
+
+function money(n){
+ return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+}
+
+function safeUrl(url){
+ try{
+  const u=new URL(url);
+  return ['https:'].includes(u.protocol)?u.href:'#';
+ }catch(e){return '#';}
+}
+
+function loadPublicData(){
+ const cb='kcCallback'+Math.random().toString(36).slice(2);
+ window[cb]=data=>{
+  delete window[cb];
+  renderPublic(data);
+ };
+ const s=document.createElement('script');
+ s.src=API_URL+'?action=publicData&callback='+cb;
+ s.onerror=()=>{
+  delete window[cb];
+  document.getElementById('fundStatus').textContent='Live records are temporarily unavailable. Please refresh later.';
+ };
+ document.body.appendChild(s);
+}
+
+function renderPublic(data){
+ const total=Number(data.total||0);
+ const target=Number(data.target||6000);
+ const remaining=Math.max(0,target-total);
+ const pct=Math.min(100,total/target*100);
+
+ document.getElementById('collected').textContent=money(total);
+ document.getElementById('remaining').textContent=money(remaining);
+ document.getElementById('verifiedCount').textContent=Number(data.verifiedCount||0);
+ document.getElementById('progressBar').style.width=pct+'%';
+
+ document.getElementById('fundStatus').textContent=
+  data.acceptingReports
+   ?'Collection is open. Only verified contributions are counted.'
+   :(total>=target
+     ?'Target reached. The meal date and handover updates will be published here.'
+     :'No active collection is open at the moment.');
+
+ document.getElementById('mealId').value=data.activeMealId||'';
+ document.getElementById('submitBtn').disabled=!data.acceptingReports;
+ document.getElementById('submitBtn').textContent=
+  data.acceptingReports?'Submit contribution report':'Contribution reporting currently closed';
+
+ renderMeals(data.meals||[]);
+ renderOrphanagePhotos(data.orphanagePhotos||[]);
+}
+
+function renderOrphanagePhotos(photos){
+ const host=document.getElementById('orphanageGallery');
+ host.innerHTML=photos.length
+ ?photos.map(p=>`<article class="photo"><a href="${safeUrl(p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${safeUrl(p.url)}" alt="Sneha Bhavan, Kalanjoor"></a><p>${escapeHtml(p.caption||'Sneha Bhavan, Kalanjoor')}</p></article>`).join('')
+ :'<div class="photo"><div class="placeholder">Genuine Sneha Bhavan photographs will be added here by the administrator.</div></div>';
+}
+
+function renderMeals(meals){
+ const host=document.getElementById('mealList');
+ const gallery=document.getElementById('gallery');
+
+ if(!meals.length){
+  host.innerHTML='<p class="muted">No meal cycles have been published yet. Updates will appear here.</p>';
+  gallery.innerHTML='<div class="photo"><div class="placeholder">Meal photographs will appear here after the first meal is offered.</div></div>';
+  return;
+ }
+
+ host.innerHTML=meals.map(m=>{
+  const status=m.status||'Collecting';
+  const date=m.plannedDate
+   ?new Date(m.plannedDate).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})
+   :'To be announced';
+  const receipt=m.receiptUrl
+   ?`<p><a href="${safeUrl(m.receiptUrl)}" target="_blank" rel="noopener">View handover receipt</a></p>`
+   :'';
+
+  return `<article class="meal">
+   <span class="tag">${escapeHtml(status)}</span>
+   <h3>${escapeHtml(m.id)}</h3>
+   <p><strong>Meal date:</strong> ${escapeHtml(date)}</p>
+   ${m.handoverDate?`<p><strong>Handover date:</strong> ${escapeHtml(m.handoverDate)}</p>`:''}
+   ${m.handoverAmount?`<p><strong>Amount handed over:</strong> ${money(m.handoverAmount)}</p>`:''}
+   ${m.note?`<p class="muted">${escapeHtml(m.note)}</p>`:''}
+   ${receipt}
+  </article>`;
+ }).join('');
+
+ const photos=meals.filter(m=>m.status==='Meal Offered')
+  .flatMap(m=>(m.photos||[]).map(url=>({url,id:m.id,date:m.plannedDate})));
+
+ gallery.innerHTML=photos.length
+ ?photos.map(p=>`<article class="photo"><a href="${safeUrl(p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${safeUrl(p.url)}" alt="Meal offered at Sneha Bhavan, Kalanjoor"></a><p><strong>${escapeHtml(p.id)}</strong><br><span class="muted">${escapeHtml(p.date||'Meal photographs')}</span></p></article>`).join('')
+ :'<div class="photo"><div class="placeholder">Genuine meal photographs will be shared here after a meal is offered.</div></div>';
+}
+
+function escapeHtml(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+document.getElementById('contributionDate').value=new Date().toISOString().slice(0,10);
+
+let formSubmitted=false;
+
+document.getElementById('contributionForm').addEventListener('submit',e=>{
+ const amount=Number(document.getElementById('amount').value);
+
+ if(!document.getElementById('mealId').value){
+  e.preventDefault();
+  toast('There is no active contribution collection at the moment.');
+  return;
+ }
+
+ if(!Number.isFinite(amount)||amount<=0){
+  e.preventDefault();
+  toast('Enter a valid contribution amount.');
+  return;
+ }
+
+ formSubmitted=true;
+ document.getElementById('formMessage').textContent='Submitting your report…';
+
+ setTimeout(()=>{
+  if(formSubmitted){
+   document.getElementById('formMessage').textContent='Your report has been sent for admin verification. Thank you. It will appear in the public total only after verification.';
+   document.getElementById('contributionForm').reset();
+   document.getElementById('contributionDate').value=new Date().toISOString().slice(0,10);
+   loadPublicData();
+   formSubmitted=false;
   }
+ },1600);
+});
 
-  document.getElementById('shareTop')
-    .addEventListener('click', shareMessage);
+document.getElementById('submitFrame').addEventListener('load',()=>{
+ if(formSubmitted){
+  document.getElementById('formMessage').textContent='Your contribution report was submitted. It will count only after admin verification.';
+  formSubmitted=false;
+ }
+});
 
-  document.getElementById('shareBottom')
-    .addEventListener('click', shareMessage);
+loadPublicData();
 </script>
-
 </body>
 </html>
